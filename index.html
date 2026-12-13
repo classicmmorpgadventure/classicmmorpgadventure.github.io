@@ -153,7 +153,8 @@ html{scrollbar-color:var(--gold-dim) var(--bg)}
 .demo-stage.big iframe{background:#000}
 /* enlarged: a black room, nothing else moving (the page's critters and skits are hidden) */
 body.demo-big{overflow:hidden;background:#000}
-body.demo-big #critters,body.demo-big .critter,body.demo-big .critter-fx,body.demo-big .critter-queen-wrap{display:none!important}
+body.demo-big #critters,body.demo-big .critter,body.demo-big .critter-fx,body.demo-big .critter-queen-wrap,
+body.demo-on #critters,body.demo-on .critter,body.demo-on .critter-fx,body.demo-on .critter-queen-wrap{display:none!important}
 
 /* Fancy fixed backdrop — art sits like a painting behind glass, not stretched wallpaper */
 .site-bg{
@@ -2290,6 +2291,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     });
     stage.appendChild(corner);
     tools.hidden = false;
+    document.body.classList.add('demo-on');   // the page's critters rest while the demo plays
     setTimeout(function(){ frame.focus(); }, 300);
   }
   play.addEventListener('click', start);
@@ -2312,6 +2314,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
   close.addEventListener('click', function(){
     if (stage.classList.contains('big')) toggleBig(null);
     stage.innerHTML = cover; frame = null; tools.hidden = true;
+    document.body.classList.remove('demo-on');
     document.getElementById('demo-play').addEventListener('click', start);
   });
 })();
