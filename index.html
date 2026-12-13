@@ -2283,11 +2283,10 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     stage.appendChild(frame);
     var corner = document.createElement('div');
     corner.className = 'demo-corner';
-    corner.innerHTML = '<button type="button" data-act="big">Enlarge</button><button type="button" data-act="full">Full screen</button>';
+    corner.innerHTML = '<button type="button" data-act="big">Enlarge</button>';
     corner.addEventListener('click', function(e){
       var act = e.target && e.target.getAttribute('data-act');
       if (act === 'big') toggleBig(e.target);
-      if (act === 'full') goFull();
     });
     stage.appendChild(corner);
     tools.hidden = false;
