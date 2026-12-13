@@ -568,6 +568,27 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 /* Load + scroll choreography */
 .js .rise{opacity:0;transform:translateY(22px);animation:rise 1s var(--ease) forwards;animation-delay:calc(var(--d,0) * 110ms + 150ms)}
 @keyframes rise{to{opacity:1;transform:none}}
+/* picture viewer: screenshots open over the page instead of a new tab */
+.lightbox{visibility:hidden;position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:4vh 4vw;background:rgba(8,6,12,.92);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.lightbox.on{opacity:1;pointer-events:auto;visibility:visible}
+.lightbox img{max-width:min(1280px,92vw);max-height:78vh;width:auto;height:auto;border-radius:8px;border:1px solid var(--gold-dim);box-shadow:0 20px 60px rgba(0,0,0,.7);image-rendering:auto}
+.lightbox p{margin:0;max-width:820px;text-align:center;color:#d8cdbd;font-size:16px;line-height:1.5}
+.lightbox button{position:absolute;border:1px solid var(--gold-dim);background:rgba(232,196,90,.08);color:var(--gold);border-radius:999px;width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer}
+.lightbox button:hover{background:rgba(232,196,90,.18)}
+.lightbox .lb-close{top:18px;right:18px}.lightbox .lb-prev{left:14px;top:50%}.lightbox .lb-next{right:14px;top:50%}
+.lightbox .lb-count{font-family:var(--f-pixel);font-size:12px;color:var(--muted);letter-spacing:.04em}
+a[href^="images/updates/"] img{transition:transform .25s var(--ease),filter .25s}
+a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightness(1.06)}
+/* earlier updates fold: last time's posts stay one click away */
+.earlier{margin-top:28px;border:1px solid var(--border);border-radius:14px;background:rgba(18,15,26,.55);padding:0}
+.earlier>summary{cursor:pointer;list-style:none;padding:16px 20px;font-family:var(--f-display);font-weight:700;color:var(--gold);display:flex;align-items:center;gap:10px}
+.earlier>summary::-webkit-details-marker{display:none}
+.earlier>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .25s var(--ease)}
+.earlier[open]>summary::before{transform:rotate(45deg)}
+.earlier>summary small{font-family:var(--f-pixel);font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.earlier>.timeline{padding:0 20px 20px}
+/* the gilt title word runs both: its rise in, then the endless shine (a lone "animation" there replaced the rise and left it invisible) */
+.js .hero h1 .gilt.rise{animation:rise 1s var(--ease) forwards,shine 7s linear infinite;animation-delay:calc(var(--d,0) * 110ms + 150ms),0s}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease),border-color .4s,box-shadow .4s;transition-delay:calc(var(--i,0) * 90ms)}
 .js .reveal.in{opacity:1;transform:none}
 .js .card.reveal.in:hover,.js .rm-col.reveal.in:hover{transform:translateY(-4px);transition-delay:0s}
@@ -579,8 +600,14 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
   .hero-content{grid-template-columns:1fr;padding:56px 20px 64px}
   .mascot{display:none}
   .scroll-cue{display:none}
-  .nav-links{order:3;width:100%;justify-content:space-between}
-  .nav-links a{padding:6px 8px}
+  /* phones: a two-row header (name + build, then the links) so the sticky bar covers ~85px, not 171 */
+  .nav-inner{padding:8px 14px;row-gap:4px;column-gap:10px;flex-wrap:wrap}
+  .logo{font-size:12px;letter-spacing:.02em;gap:7px;min-width:0;white-space:nowrap}
+  .logo img{width:24px;height:24px}
+  .logo span{display:none}
+  .ver-pill{font-size:11px;padding:2px 8px;white-space:nowrap;margin-left:auto}
+  .nav-links{order:3;width:100%;justify-content:space-between;font-size:14px}
+  .nav-links a{padding:6px 6px}
   .section{margin-top:72px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -610,14 +637,14 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
     </div>
-    <span class="ver-pill">Build v0.252</span>
+    <span class="ver-pill">Build v0.270</span>
   </div>
 </nav>
 
 <section class="hero" id="top">
   <div class="hero-content">
     <div>
-      <div class="badge rise" style="--d:0"><i></i>Godot 4.7 · build v0.252</div>
+      <div class="badge rise" style="--d:0"><i></i>Godot 4.7 · build v0.270</div>
       <h1>
         <span class="line plain rise" style="--d:1">Classic MMORPG</span>
         <span class="line gilt rise" style="--d:2">Adventure</span>
@@ -647,7 +674,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       <h2>What it is</h2>
       <p>
         You make a character, hang around Treehouse Village, head out into the field, fight, gather stuff,
-        and come back to town. There’s a party system, offline progress, and class mentors once you hit level 10.
+        and come back to town. There’s a party system, and class mentors once you hit level 10.
         It’s meant to feel like those older side-scrolling online RPGs a lot of us grew up on — not a remake of any of them.
       </p>
     </div>
@@ -662,7 +689,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
           <li>Four classes with job changes at levels 10, 30 and 70</li>
           <li>Gear in 13 slots, with class armor sold in each class town</li>
           <li>Seven pets that follow you and pick up drops</li>
-          <li>Gathering, crafting, quests, cards and leaderboards</li>
+          <li>Crafting, quests, cards and leaderboards</li>
           <li>A Marketplace to buy and sell with other players</li>
           <li>Party play online, on a server that keeps everything</li>
         </ul>
@@ -671,10 +698,9 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
         <h3>Still messy</h3>
         <ul>
-          <li>About half the monsters still need their art</li>
-          <li>Only about a hundred quests so far, the story ones are next</li>
-          <li>Few sound effects in fights, and some areas still look bare</li>
-          <li>Shadow Marsh and the other towns still wait for their new look</li>
+          <li>The story quests are being rewritten to follow the new story</li>
+          <li>Two towns, Windmill Reach and High Shelf, still wait for their new look</li>
+          <li>Dungeons, boss dens and hidden spots still use their older backdrops</li>
           <li>Most gear is being redrawn for the new heroes, so you start barehanded for now</li>
           <li>No public build download yet</li>
         </ul>
@@ -691,29 +717,29 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
     <div class="section-head reveal">
       <div class="kicker">Status</div>
       <h2>Where things stand</h2>
-      <p>Build line <strong>v0.252</strong>. The big change this time is Treehouse Village: a giant tree you can walk into, a busy lantern market and a park full of butterflies. Heroes are drawn completely fresh, the menus got a warm wooden look, a new title screen greets you, and there’s now a Marketplace for trading with other players. Sunken Reef got its new look too. Next up: Shadow Marsh and the other towns.</p>
+      <p>Build line <strong>v0.270</strong>. The biggest update yet. Every monster has been drawn again from scratch, the townsfolk got new looks and personalities, and almost everything you do now makes a sound. Three towns and three regions have a brand-new look, signing in got safer, and dozens of small comforts make the game easier to live in. Over a hundred bugs were found and fixed along the way. Next up: the story quests and the last two towns.</p>
     </div>
     <div class="status-strip">
-      <div class="stat glow reveal" style="--i:0"><b data-count="0.252" data-dec="3">0.252</b><span>Build</span></div>
+      <div class="stat glow reveal" style="--i:0"><b data-count="0.270" data-dec="3">0.270</b><span>Build</span></div>
       <div class="stat glow reveal" style="--i:1"><b data-count="4.7" data-dec="1">4.7</b><span>Godot</span></div>
       <div class="stat glow reveal" style="--i:2"><b data-count="4" data-dec="0">4</b><span>Classes</span></div>
       <div class="stat ok glow reveal" style="--i:3"><b>Playable</b><span>Main game</span></div>
       <div class="stat wip glow reveal" style="--i:4"><b>WIP</b><span>Polish</span></div>
     </div>
-    <div class="xp reveal" style="--i:2;--pct:25.2%" role="img" aria-label="Progress toward Alpha v1.0: 25.2 percent, build v0.252">
-      <div class="xp-top"><span>EXP to Alpha v1.0</span><b>25.2% · build v0.252 / 1.00</b></div>
+    <div class="xp reveal" style="--i:2;--pct:27%" role="img" aria-label="Progress toward Alpha v1.0: 27.0 percent, build v0.270">
+      <div class="xp-top"><span>EXP to Alpha v1.0</span><b>27.0% · build v0.270 / 1.00</b></div>
       <div class="xp-bar"><div class="xp-fill"></div></div>
     </div>
 
-    <div class="xp reveal" style="--i:3" role="img" aria-label="Where each part of the game stands: Core systems 92 percent, Quests 20 percent, Monster art 40 percent, Item art 60 percent, Menus 96 percent, Online play 88 percent">
+    <div class="xp reveal" style="--i:3" role="img" aria-label="Where each part of the game stands: Core systems 95 percent, Quests 30 percent, Monster art 90 percent, Item art 62 percent, Menus 97 percent, Online play 93 percent (rough estimates)">
       <div class="xp-top"><span>Where each part stands</span><b>Rough estimates</b></div>
       <div class="xp-segs">
-        <div class="xp-seg" style="--pct:92%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Core systems <b>92%</b></span></div>
-        <div class="xp-seg" style="--pct:20%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Quests <b>20%</b></span></div>
-        <div class="xp-seg" style="--pct:40%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Monster art <b>40%</b></span></div>
-        <div class="xp-seg" style="--pct:60%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Item art <b>60%</b></span></div>
-        <div class="xp-seg" style="--pct:96%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Menus <b>96%</b></span></div>
-        <div class="xp-seg" style="--pct:88%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Online play <b>88%</b></span></div>
+        <div class="xp-seg" style="--pct:95%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Core systems <b>95%</b></span></div>
+        <div class="xp-seg" style="--pct:30%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Quests <b>30%</b></span></div>
+        <div class="xp-seg" style="--pct:90%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Monster art <b>90%</b></span></div>
+        <div class="xp-seg" style="--pct:62%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Item art <b>62%</b></span></div>
+        <div class="xp-seg" style="--pct:97%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Menus <b>97%</b></span></div>
+        <div class="xp-seg" style="--pct:93%"><div class="xp-bar"><div class="xp-fill"></div></div><span>Online play <b>93%</b></span></div>
       </div>
     </div>
   </section>
@@ -730,6 +756,133 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 
       <article class="entry glow reveal">
         <span class="node" aria-hidden="true"></span>
+        <div class="when">Monsters</div>
+        <div>
+          <h3>Every monster, drawn again</h3>
+          <p>
+            All 30 monsters were drawn again from scratch, from the little green Slime to the Squelchling King. They are bigger and easier to read now, and they move much more smoothly: every walk and every attack has at least eight drawings, and the bosses have sixteen or more. Bosses also got special moves you can see coming, like the Crab Sovereign’s glowing crown. Imps throw things you can watch fly through the air, every hit lands with its own little burst, and some Bumblekins are simply happy to see you. Your own swings and spells got proper animated effects too. In the picture, every monster stands in line at its in-game size, from the smallest to the biggest bosses.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/monster-lineup.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/monster-lineup.jpg" alt="All 30 monsters in a row on flat ground, from small slimes, crabs and imps up to big bosses like a crowned slime, a bee queen, a pirate captain and a giant crab" width="1600" height="550" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Townsfolk</div>
+        <div>
+          <h3>The townsfolk wake up</h3>
+          <p>
+            Everyone you meet in town was drawn again in the same style as the heroes, each with their own build, face and way of moving. They don’t just stand there anymore: Granny Thistle knits on a swing that hangs from an old lamppost by the great tree’s door, Lamplighter Hesper walks with her lanterns, Arlo studies his map, and the class mentors each have their own habits. Their mood can change as the story goes on, so the same person can look worried one day and proud the next.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/granny-swing.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/granny-swing.jpg" alt="Treehouse Village: Granny Thistle knits on a swing hanging from a lamppost next to the great tree’s round door, while Lamplighter Hesper stands to the left with her lanterns" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Sound</div>
+        <div>
+          <h3>A sound for everything</h3>
+          <p>
+            The game was very quiet before. Now almost everything makes a sound: every swing, hit and spell, picking up loot, levelling up, each monster’s grunts and squeaks, every boss move, the buttons and windows, and short voices for the townsfolk. Each place also has its own background sounds, like waves at the harbour or wind on the ridge, and many places have their own new song.
+          </p>
+
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Towns</div>
+        <div>
+          <h3>Three towns get their own look</h3>
+          <p>
+            Saltwick is now a real harbour town: a squat stone harbourmaster’s tower with a painted tide board, fishing boats with little flags, nets drying on the piers and houses up the hill. Copper Ridge sits under an evening sky with a big forge hall and three chimneys, and the old barred mine doors in the rock behind it. Lantern Rest is a little town on stilts at night, with a full moon, warm lamps and fog curling over the boardwalk. Each town also got its own props and painted shop signs.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/saltwick.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/saltwick.jpg" alt="Saltwick by day: a stone harbour tower with a tide board, fishing boats and piers behind a stone quay" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/copper-ridge.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/copper-ridge.jpg" alt="Copper Ridge at dusk: a forge hall with three brick chimneys and big barred mine doors in the rock" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/lantern-rest.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/lantern-rest.jpg" alt="Lantern Rest at night: houses on stilts with warm lamps under a full moon" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">World</div>
+        <div>
+          <h3>New skies over the regions</h3>
+          <p>
+            Leaf Meadow was the first region ever drawn, and it finally got redone: rolling green hills, round woods, flowering bushes and the huge Quiet Root standing on the left. Honey Woods now glows in a warm sunset with big honey oaks, and Mushroom Hollow is a dark cave lit by giant glowing mushrooms. Sunken Reef got schools of fish and swaying kelp. The backdrops also move at different speeds as you walk, so each place feels deep.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/leaf-meadow.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/leaf-meadow.jpg" alt="Leaf Meadow: a huge old tree, round green woods, white-flowering bushes and green slimes on the ledges" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/honey-woods.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/honey-woods.jpg" alt="Honey Woods at sunset: big oaks with beehives and Bumblekins buzzing around the ledges" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/mushroom-hollow.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/mushroom-hollow.jpg" alt="Mushroom Hollow: a dark cave with giant blue glowing mushrooms and small purple Spore Puffs" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Accounts</div>
+        <div>
+          <h3>Your account, safer</h3>
+          <p>
+            The title screen now has separate Sign in and Create account tabs, so you can’t make a new account by mistake. You can tick “Stay signed in on this PC”, and a new account gets a few one-time recovery codes, so a forgotten password no longer means a lost hero. Passwords are also stored much more safely. Signing in with Google, Discord or Facebook is planned next.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/sign-in.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/sign-in.jpg" alt="The title screen with the Sign in and Create account tabs, a stay signed in box and a recovery code link" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Comforts</div>
+        <div>
+          <h3>Lots of small comforts</h3>
+          <p>
+            A thin line of light on the ground now shows you the way to your next goal, like Arlo in the picture. You can buy back something you sold by mistake, buy many of one thing at once, mark items as junk and sell all your junk in one click, and search your bag. Storage can put away everything that matches what it already holds. Chat lights up when someone says your name, and you can link items in chat. Windows remember where you put them and snap neatly into place, the Wagon Post keeps your favourite stops, a “What’s new” page shows up after an update, and there’s a Reduce motion option for anyone who prefers calmer menus.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/guide-trail.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/guide-trail.jpg" alt="Treehouse Village: the hero and her cat stand next to Arlo, who reads his map, while a thin glowing line on the ground leads to the right" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Story</div>
+        <div>
+          <h3>A story that holds together</h3>
+          <p>
+            Behind the scenes, the whole world of the game is now written down: its history, its places, the people in it and the mysteries you will uncover. Many names were changed so they fit together, and the quests are being rewritten to follow this story from start to finish. No spoilers here!
+          </p>
+
+        </div>
+      </article>
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Fixes</div>
+        <div>
+          <h3>Over a hundred bugs squashed</h3>
+          <p>
+            Two big bug hunts went through the whole game and turned up more than a hundred problems, from loot that could vanish and a boss whose health bar showed the wrong number, to keys that stopped working after picking things up. All of the serious ones are fixed. The server also keeps more frequent backups now and protects itself better against crashes, ready for the day it goes public.
+          </p>
+
+        </div>
+      </article>
+
+      <details class="earlier glow reveal">
+        <summary>Earlier updates <small>build v0.252</small></summary>
+        <div class="timeline">
+      <article class="entry glow">
+        <span class="node" aria-hidden="true"></span>
         <div class="when">Town</div>
         <div>
           <h3>A tree you never see the top of</h3>
@@ -743,7 +896,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         </div>
       </article>
 
-      <article class="entry glow reveal">
+      <article class="entry glow">
         <span class="node" aria-hidden="true"></span>
         <div class="when">Town</div>
         <div>
@@ -758,7 +911,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         </div>
       </article>
 
-      <article class="entry glow reveal">
+      <article class="entry glow">
         <span class="node" aria-hidden="true"></span>
         <div class="when">Heroes</div>
         <div>
@@ -772,7 +925,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         </div>
       </article>
 
-      <article class="entry glow reveal">
+      <article class="entry glow">
         <span class="node" aria-hidden="true"></span>
         <div class="when">Menus</div>
         <div>
@@ -786,7 +939,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         </div>
       </article>
 
-      <article class="entry glow reveal">
+      <article class="entry glow">
         <span class="node" aria-hidden="true"></span>
         <div class="when">Trading</div>
         <div>
@@ -800,7 +953,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         </div>
       </article>
 
-      <article class="entry glow reveal">
+      <article class="entry glow">
         <span class="node" aria-hidden="true"></span>
         <div class="when">World</div>
         <div>
@@ -813,6 +966,8 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
           </div>
         </div>
       </article>
+        </div>
+      </details>
 
     </div>
   </section>
@@ -827,11 +982,11 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       <div class="rm-col now glow reveal" style="--i:0">
         <header>Working on <small>NOW</small></header>
         <ul>
-          <li>A new look for Shadow Marsh</li>
-          <li>New looks for the other towns</li>
-          <li>More class armor and weapons for the new heroes</li>
-          <li>Spell and skill effects, once every region is drawn</li>
-          <li>Fishing and cooking, in a light way</li>
+          <li>A quest guide that always shows your next story step</li>
+          <li>The story quests, rewritten to follow the new story</li>
+          <li>New looks for Windmill Reach and High Shelf</li>
+          <li>Signing in with Google, Discord or Facebook</li>
+          <li>A last polish pass on every window and menu</li>
         </ul>
       </div>
       <div class="rm-col next glow reveal" style="--i:1">
@@ -840,8 +995,8 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
           <li>Checking the pace and prices from level 1 to 50</li>
           <li>Rare unique gear and upgrade shards</li>
           <li>More party quests and a second dungeon</li>
-          <li>A story with lots of quests in every region</li>
-          <li>Art for the rest of the monsters</li>
+          <li>New looks for the dungeon, boss dens and hidden spots</li>
+          <li>More class armor and weapons for the new heroes</li>
         </ul>
       </div>
       <div class="rm-col later glow reveal" style="--i:2">
@@ -849,7 +1004,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
         <ul>
           <li>Guilds and a friends list</li>
           <li>Seasonal events and a big boss that appears at set times</li>
-          <li>Art for every monster and item, and more music</li>
+          <li>Art for every item, and more music</li>
           <li>Secrets and side routes</li>
           <li>Public online play, once everything above is solid</li>
         </ul>
@@ -891,7 +1046,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 <footer>
   <div class="wrap">
     <div class="ornament"><img class="pixel" src="images/icon-48.png" width="34" height="34" alt=""></div>
-    <div>Classic MMORPG Adventure · devlog · v0.252 · Godot 4.7<br>Independent project.</div>
+    <div>Classic MMORPG Adventure · devlog · v0.270 · Godot 4.7<br>Independent project.</div>
     <a class="to-top" href="#top">↑ Back to top</a>
   </div>
 </footer>
@@ -998,22 +1153,96 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 
 
 
+  // Picture viewer: a post's screenshots open over the page; arrows flip through that post, Esc closes, focus returns.
+  (function(){
+    var links = [].slice.call(document.querySelectorAll('a[href^="images/updates/"]'));
+    if (!links.length) return;
+    var box = document.createElement('div');
+    box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Picture');
+    box.innerHTML = '<button class="lb-close" aria-label="Close">×</button><button class="lb-prev" aria-label="Previous picture">‹</button>' +
+      '<img alt=""><p></p><span class="lb-count"></span><button class="lb-next" aria-label="Next picture">›</button>';
+    document.body.appendChild(box);
+    var img = box.querySelector('img'), cap = box.querySelector('p'), count = box.querySelector('.lb-count');
+    var group = [], at = 0, opener = null;
+    function show(i){
+      at = (i + group.length) % group.length;
+      var a = group[at], small = a.querySelector('img');
+      img.src = a.getAttribute('href'); img.alt = small ? small.alt : '';
+      cap.textContent = small ? small.alt : '';
+      count.textContent = group.length > 1 ? (at + 1) + ' / ' + group.length : '';
+      box.querySelector('.lb-prev').style.display = box.querySelector('.lb-next').style.display = group.length > 1 ? '' : 'none';
+    }
+    function open(a){
+      opener = a;
+      var post = a.closest('article') || document;
+      group = [].slice.call(post.querySelectorAll('a[href^="images/updates/"]'));
+      show(group.indexOf(a));
+      box.classList.add('on');
+      document.documentElement.style.overflow = 'hidden';
+      box.querySelector('.lb-close').focus();
+    }
+    function close(){
+      box.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      if (opener) opener.focus();
+    }
+    links.forEach(function(a){
+      a.addEventListener('click', function(e){
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;   // still opens a new tab on purpose
+        e.preventDefault(); open(a);
+      });
+    });
+    box.addEventListener('click', function(e){ if (e.target === box) close(); });
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', function(){ show(at - 1); });
+    box.querySelector('.lb-next').addEventListener('click', function(){ show(at + 1); });
+    document.addEventListener('keydown', function(e){
+      if (!box.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(at + 1);
+      else if (e.key === 'ArrowLeft') show(at - 1);
+      else if (e.key === 'Tab') {                       // keep focus inside the viewer
+        var f = [].slice.call(box.querySelectorAll('button')).filter(function(b){ return b.style.display !== 'none'; });
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+  })();
+
   // Ambient critters — every one has its own way of moving, and the pets from the game come out to play
   (function(){
     if (reduce) return;
     var root = document.getElementById('critters');
     if (!root) return;
     var BASE = 'images/critters/';
-    // Monster sheets: 4-frame loops (the frames already flap or squish).
+    // Monster strips: the game's own walk loops (8 frames, 2x size for sharp screens), one per monster in the game.
     // Pet sheets are the game's own strips: standing 0-2, the same with eyes shut 3-5, moving 6-11.
     var META = {
-      bumblekin: {w:56, h:56, n:4, fps:5},
-      angry1:    {w:51, h:56, n:4, fps:6},
-      angry2:    {w:57, h:56, n:4, fps:8},
-      queen:     {w:160, h:148, n:4, fps:4},
-      slime:     {w:64, h:44, n:4, fps:4},
-      moss:      {w:56, h:48, n:4, fps:3},
-      rotten:    {w:56, h:52, n:4, fps:4},
+slimelet: {w:42, h:42, n:8, fps:5, sheet:'m_slimelet.png', sw:42},
+      cave_slime: {w:60, h:44, n:8, fps:4, sheet:'m_cave_slime.png', sw:60},
+      bubble_slime: {w:44, h:44, n:8, fps:6, sheet:'m_bubble_slime.png', sw:44},
+      bog_slime: {w:47, h:46, n:8, fps:4.5, sheet:'m_bog_slime.png', sw:47},
+      moss_slime: {w:45, h:42, n:8, fps:5, sheet:'m_moss_slime.png', sw:45},
+      rotten_cap: {w:48, h:50, n:8, fps:4.5, sheet:'m_rotten_cap.png', sw:48},
+      capshroom: {w:50, h:50, n:8, fps:5, sheet:'m_capshroom.png', sw:50},
+      spore_puff: {w:37, h:44, n:8, fps:5, sheet:'m_spore_puff.png', sw:37},
+      mushroom_brute: {w:65, h:66, n:8, fps:4, sheet:'m_mushroom_brute.png', sw:65},
+      sand_crab: {w:46, h:38, n:8, fps:9, sheet:'m_sand_crab.png', sw:46},
+      reef_crab: {w:48, h:40, n:8, fps:5, sheet:'m_reef_crab.png', sw:48},
+      coral_crab: {w:48, h:42, n:8, fps:4.5, sheet:'m_coral_crab.png', sw:48},
+      pinchclaw: {w:46, h:40, n:8, fps:6, sheet:'m_pinchclaw.png', sw:46},
+      tiny_imp: {w:46, h:46, n:8, fps:6, sheet:'m_tiny_imp.png', sw:46},
+      beach_imp: {w:50, h:50, n:8, fps:12, sheet:'m_beach_imp.png', sw:50},
+      sea_imp: {w:52, h:50, n:8, fps:6, sheet:'m_sea_imp.png', sw:52},
+      grumpy_imp: {w:53, h:52, n:8, fps:7, sheet:'m_grumpy_imp.png', sw:53},
+      marsh_imp: {w:56, h:52, n:8, fps:7, sheet:'m_marsh_imp.png', sw:56},
+      pirate_pup: {w:56, h:54, n:8, fps:12, sheet:'m_pirate_pup.png', sw:56},
+      mud_boogy: {w:58, h:56, n:8, fps:4, sheet:'m_mud_boogy.png', sw:58},
+      bumblekin: {w:52, h:50, n:8, fps:6, sheet:'m_bumblekin.png', sw:52},
+      happy_bumblekin: {w:52, h:50, n:8, fps:6, sheet:'m_happy_bumblekin.png', sw:52},
+      angry_bumblekin: {w:57, h:52, n:8, fps:6, sheet:'m_angry_bumblekin.png', sw:57},
+      ghost_puff: {w:45, h:48, n:8, fps:5, sheet:'m_ghost_puff.png', sw:45},
+      queen_honeywing: {w:159, h:150, n:8, fps:8, sheet:'m_queen_honeywing.png', sw:159},
       cat:    {w:76, h:65, n:12, sheet:'pet_cat.png'},
       dog:    {w:76, h:56, n:12, sheet:'pet_dog.png'},
       bunny:  {w:66, h:64, n:12, sheet:'pet_bunny.png'},
@@ -1095,12 +1324,12 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
     function feet(a){ return {x:a.x + a.m.w / 2, y:a.y + a.m.h}; }
 
     // ---- bees ----
-    function bumblekin(){
-      var a = sprite('bumblekin', false), d = side();
+    function bumblekin(kind, calm){                   // calm: drifts slower and never loops (the ghost puff)
+      var a = sprite(kind || 'bumblekin', false), d = side();
       a.face = d;
       a.x = d > 0 ? -a.m.w - 10 : W + 10;
-      var y0 = rnd(70, 70 + Math.min(220, H * .34)), v = rnd(34, 46), ph = rnd(0, 6.28);
-      var trick = Math.random() < .55 ? 'loop' : 'look', trickX = W * rnd(.3, .62);
+      var y0 = rnd(70, 70 + Math.min(220, H * .34)), v = calm ? rnd(20, 28) : rnd(34, 46), ph = rnd(0, 6.28);
+      var trick = !calm && Math.random() < .55 ? 'loop' : 'look', trickX = W * rnd(.3, .62);
       var state = 'fly', st = 0, lx = 0, ly = 0;
       a.y = y0;
       a.update = function(dt){
@@ -1135,6 +1364,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 
     function angryBee(kind){
       var a = sprite(kind, false), d = side();
+      a.huffer = Math.random() < .45;                 // some of them puff up and shout every third dash
       a.face = d;
       a.x = d > 0 ? -a.m.w - 10 : W + 10;
       var lane = rnd(80, 80 + Math.min(200, H * .3));
@@ -1151,7 +1381,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
           a.rot = d * 12 * (1 - u);
           if (u >= 1) {
             state = 'hold'; st = 0; dashes++;
-            huff = kind === 'angry2' && dashes % 3 === 0;
+            huff = a.huffer && dashes % 3 === 0;
             hold = huff ? 1100 : rnd(420, 850);
             if (huff) fx('bang', a.x + a.m.w * .5 - 4, a.y - 10, {vy:-14, ms:900, s0:.6, s1:1.2, text:'!'});
           }
@@ -1175,8 +1405,8 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
     }
 
     // ---- slimes on the ground ----
-    function slime(){                                  // bounces across with squash and stretch, sometimes a big twirl
-      var a = sprite('slime', true), d = side();
+    function slime(kind){                              // bounces across with squash and stretch, sometimes a big twirl
+      var a = sprite(kind, true), d = side();
       a.face = d;
       a.x = d > 0 ? -a.m.w : W;
       a.y = ground(a.m);
@@ -1219,8 +1449,8 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       return a;
     }
 
-    function moss(){                                   // scoots like an inchworm, then naps with little z's
-      var a = sprite('moss', true), d = side();
+    function moss(kind){                               // scoots like an inchworm, then naps with little z's
+      var a = sprite(kind, true), d = side();
       a.face = d;
       a.x = 40 + Math.random() * Math.max(40, W - a.m.w - 80);
       a.y = ground(a.m);
@@ -1250,8 +1480,8 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       return a;
     }
 
-    function rotten(){                                 // waddles, stops, shakes out a puff of spores, waddles on
-      var a = sprite('rotten', true), d = side();
+    function rotten(kind){                             // waddles, stops, shakes out a puff of spores, waddles on
+      var a = sprite(kind, true), d = side();
       a.face = d;
       a.x = 40 + Math.random() * Math.max(40, W - a.m.w - 80);
       a.y = ground(a.m);
@@ -1284,6 +1514,60 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       return a;
     }
 
+    function scuttle(kind){                            // crabs: quick sideways bursts, a claw snap, now and then a startled turn
+      var a = sprite(kind, true), d = side();
+      a.face = d;
+      a.x = d > 0 ? -a.m.w : W;
+      var phase = 'run', st = 0, runMs = rnd(380, 620), turned = false;
+      a.update = function(dt){
+        a.t += dt; st += dt;
+        if (phase === 'run') {
+          loop4(a, dt, a.m.fps * 1.6);
+          a.x += d * 120 * dt / 1000;
+          a.lift = Math.abs(Math.sin(a.t / 45)) * 1.5;
+          if (st > runMs) { phase = 'stop'; st = 0; a.lift = 0; }
+        } else {                                       // a pause with a claw snap (a quick squeeze)
+          var u = Math.min(1, st / 700);
+          a.sx = 1 + Math.sin(u * Math.PI * 4) * .05 * (1 - u);
+          if (!turned && Math.random() < .002 * dt && a.x > W * .2 && a.x < W * .8) {
+            turned = true; fx('bang', a.x + a.m.w * .5 - 4, a.y - 16, {vy:-16, ms:800, s0:.6, s1:1.1, text:'!'});
+            d = -d; a.face = d;
+          }
+          if (st > rnd(500, 900)) { phase = 'run'; st = 0; a.sx = 1; runMs = rnd(380, 620); }
+        }
+        put(a);
+        if (offscreen(a, d)) { remove(a); return false; }
+        return true;
+      };
+      actors.push(a);
+      return a;
+    }
+
+    function trot(kind){                               // imps, the pirate pup, the mud boogy: walk, stop, look back, walk on
+      var a = sprite(kind, true), d = side();
+      a.face = d;
+      a.x = d > 0 ? -a.m.w : W;
+      var phase = 'walk', st = 0, stopAt = W * rnd(.25, .7), stopped = false, speed = rnd(38, 54);
+      a.update = function(dt){
+        a.t += dt; st += dt;
+        if (phase === 'walk') {
+          loop4(a, dt);
+          a.x += d * speed * dt / 1000;
+          if (!stopped && (d > 0 ? a.x > stopAt : a.x < stopAt)) { stopped = true; phase = 'look'; st = 0; }
+        } else {                                       // looks back over its shoulder, sometimes shouts, then trots on
+          a.sy = 1 + Math.sin(st / 160) * .02;
+          a.face = (st > 350 && st < 1050) ? -d : d;
+          if (st > 500 && !a.shout && Math.random() < .35) { a.shout = true; fx('bang', a.x + a.m.w * .5 - 4, a.y - 16, {vy:-16, ms:800, s0:.6, s1:1.1, text:'!'}); }
+          if (st > 1400) { phase = 'walk'; st = 0; a.face = d; a.sy = 1; }
+        }
+        put(a);
+        if (offscreen(a, d)) { remove(a); return false; }
+        return true;
+      };
+      actors.push(a);
+      return a;
+    }
+
     // ---- the Queen: flies in, stops, says hello, the bubble goes away, then she flies on ----
     var queen = null;
     function ensureQueen(){
@@ -1295,10 +1579,10 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
       hello.textContent = 'Hello!';
       var el = document.createElement('div');
       el.className = 'critter';
-      var m = META.queen;
+      var m = META.queen_honeywing;
       el.style.width = m.w + 'px';
       el.style.height = m.h + 'px';
-      el.style.backgroundImage = 'url("' + BASE + 'queen_sheet.png")';
+      el.style.backgroundImage = 'url("' + BASE + m.sheet + '")';
       el.style.backgroundSize = (m.w * m.n) + 'px ' + m.h + 'px';
       wrap.appendChild(hello);
       wrap.appendChild(el);
@@ -1513,14 +1797,31 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
     // ---- who comes out when ----
     var onGround = null, groundCount = 0, flyer = null;
     var nextGround = 2500, nextFlyer = 4500, nextQueen = 26000 + Math.random() * 18000;
+    var GROUND = [
+      ['slimelet', slime], ['cave_slime', slime], ['bubble_slime', slime], ['bog_slime', slime],
+      ['moss_slime', moss],
+      ['rotten_cap', rotten], ['capshroom', rotten], ['spore_puff', rotten], ['mushroom_brute', rotten],
+      ['sand_crab', scuttle], ['reef_crab', scuttle], ['coral_crab', scuttle], ['pinchclaw', scuttle],
+      ['tiny_imp', trot], ['beach_imp', trot], ['sea_imp', trot], ['grumpy_imp', trot], ['marsh_imp', trot],
+      ['pirate_pup', trot], ['mud_boogy', trot]
+    ];
+    var lastMonster = '';
+    function pickMonster(){                            // a fair shuffle-like pick that never repeats the last one
+      var row;
+      do { row = GROUND[(Math.random() * GROUND.length) | 0]; } while (row[0] === lastMonster && GROUND.length > 1);
+      lastMonster = row[0];
+      return row[1](row[0]);
+    }
     function spawnGround(){
       groundCount++;
-      if (groundCount % 3 === 0) { var r = Math.random(); onGround = r < .45 ? slime() : (r < .75 ? moss() : rotten()); }
-      else onGround = pet();
+      onGround = groundCount % 3 === 2 ? pet() : pickMonster();   // two monsters, then a pet
     }
     function spawnFlyer(){
       var r = Math.random();
-      if (r < .55) bumblekin(); else angryBee(r < .8 ? 'angry1' : 'angry2');
+      if (r < .35) bumblekin('bumblekin');
+      else if (r < .55) bumblekin('happy_bumblekin');
+      else if (r < .75) bumblekin('ghost_puff', true);
+      else angryBee('angry_bumblekin');
       flyer = actors[actors.length - 1];
     }
 
