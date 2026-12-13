@@ -125,6 +125,35 @@ html{scrollbar-color:var(--gold-dim) var(--bg)}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold-dim),var(--wood));border-radius:10px;border:2px solid var(--bg)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+/* ---- the playable demo ---- */
+.demo-stage{position:relative;z-index:5;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  border:1px solid var(--gold-dim);background:#06121c;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.demo-stage img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:saturate(1.05)}
+.demo-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.demo-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:radial-gradient(ellipse at center,rgba(6,18,28,.35),rgba(6,18,28,.75));color:#fff;cursor:pointer;border:0;width:100%;font:inherit}
+.demo-play .big{font-family:var(--f-pixel);font-size:clamp(22px,4vw,34px);color:var(--gold-hi);text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.demo-play .tri{width:0;height:0;border-left:34px solid var(--gold);border-top:21px solid transparent;border-bottom:21px solid transparent;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));transition:transform .2s}
+.demo-play:hover .tri,.demo-play:focus-visible .tri{transform:scale(1.12)}
+.demo-play small{opacity:.85}
+.demo-tools{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.demo-tools[hidden]{display:none}
+.demo-notes{max-width:960px;margin:14px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.demo-notes div{background:rgba(255,255,255,.03);border:1px solid rgba(232,196,90,.18);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.demo-notes b{color:var(--gold-hi)}
+.demo-notes kbd{font-family:var(--f-pixel);background:rgba(0,0,0,.35);border:1px solid rgba(232,196,90,.3);border-radius:4px;padding:0 5px}
+.demo-corner{position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px}
+.demo-corner button{font:600 13px/1 var(--f-pixel);color:#fff;background:rgba(6,18,28,.72);border:1px solid var(--gold-dim);
+  border-radius:6px;padding:7px 10px;cursor:pointer}
+.demo-corner button:hover,.demo-corner button:focus-visible{background:rgba(6,18,28,.92);border-color:var(--gold)}
+/* Enlarge: the game fills the browser window, over the page */
+.demo-stage.big{position:fixed;inset:0;z-index:60;max-width:none;width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;border:0;margin:0;
+  background:#000;box-shadow:none}
+.demo-stage.big iframe{background:#000}
+/* enlarged: a black room, nothing else moving (the page's critters and skits are hidden) */
+body.demo-big{overflow:hidden;background:#000}
+body.demo-big #critters,body.demo-big .critter,body.demo-big .critter-fx,body.demo-big .critter-queen-wrap{display:none!important}
 
 /* Fancy fixed backdrop — art sits like a painting behind glass, not stretched wallpaper */
 .site-bg{
@@ -633,20 +662,21 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       <span>· Devlog</span>
     </a>
     <div class="nav-links">
+      <a href="#play">Demo</a>
       <a href="#about">About</a>
       <a href="#status">Status</a>
       <a href="#updates">Updates</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
     </div>
-    <span class="ver-pill">Build v0.270</span>
+    <span class="ver-pill">Build v0.276</span>
   </div>
 </nav>
 
 <section class="hero" id="top">
   <div class="hero-content">
     <div>
-      <div class="badge rise" style="--d:0"><i></i>Godot 4.7 · build v0.270</div>
+      <div class="badge rise" style="--d:0"><i></i>Godot 4.7 · build v0.276</div>
       <h1>
         <span class="line plain rise" style="--d:1">Classic MMORPG</span>
         <span class="line gilt rise" style="--d:2">Adventure</span>
@@ -656,7 +686,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         This is where you can see what the game is and what changed in the latest builds.
       </p>
       <div class="hero-actions rise" style="--d:4">
-        <a class="btn btn-primary" href="#updates">What’s new <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="#play">Play the demo <span class="arr" aria-hidden="true">▶</span></a>
+        <a class="btn" href="#updates">What’s new</a>
         <a class="btn" href="#roadmap">What’s next</a>
       </div>
     </div>
@@ -669,6 +700,31 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 </section>
 
 <main class="wrap">
+
+  <section class="section" id="play">
+    <div class="section-head reveal">
+      <div class="kicker">Demo</div>
+      <h2>Play the demo</h2>
+      <p>A small taste you can play right here, nothing to download: pick a class, fight six waves in the Sunken Reef, then take on the Crab Sovereign. It’s a demo, not the full game.</p>
+    </div>
+    <div class="demo-stage" id="demo-stage">
+      <img src="images/updates/demo-boss.jpg" alt="The demo: a warrior in the Sunken Reef faces the Crab Sovereign, a red warning circle on the ground under the hero" width="1280" height="720" loading="lazy" decoding="async">
+      <button class="demo-play" id="demo-play" type="button">
+        <span class="tri" aria-hidden="true"></span>
+        <span class="big">Play the demo</span>
+        <small>Loads about 45 MB the first time. Best on a PC for now.</small>
+      </button>
+    </div>
+    <div class="demo-tools" id="demo-tools" hidden>
+      <button class="btn btn-primary" id="demo-full" type="button">Full screen</button>
+      <button class="btn" id="demo-close" type="button">Close the demo</button>
+    </div>
+    <div class="demo-notes">
+      <div><b>Move</b> <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> · <b>Jump</b> <kbd>Space</kbd> · <b>Down + Jump</b> drops off a ledge</div>
+      <div><b>Attack</b> <kbd>Ctrl</kbd> or <kbd>J</kbd> (hold it) · <b>Skill</b> <kbd>X</kbd> · <b>Buff</b> <kbd>C</kbd> · <b>Potions</b> <kbd>1</kbd> <kbd>2</kbd></div>
+      <div><b>Between waves</b> pick a boost with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <b>Pause</b> <kbd>Esc</kbd>. Phones get touch controls in a coming update.</div>
+    </div>
+  </section>
 
   <section class="section" id="about">
     <div class="section-head reveal">
@@ -755,6 +811,21 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     
     
     <div class="timeline">
+
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Demo</div>
+        <div>
+          <h3>A demo you can play right now</h3>
+          <p>
+            There’s now a small demo you can play right on this page, nothing to install. Pick a Warrior, Archer, Wizard or Thief, either body, dressed in the Adept armor, then pick Normal (six waves and the boss) or Endless (waves that never stop). Your hero moves, jumps and fights just like in the game, with the same skills and their real effects: Wide Sweep, One-Two Shot, Glim Bolt, Lucky Strike, plus each class’s big moment, like the Warrior’s Heavy Swing or the Archer’s Arrow Volley. Between waves you pick a boost. At the end the Crab Sovereign shows up: when it gets angry it slams the ground and sends shockwaves, and a red mark shows where, so you can jump or step away. Your best score is kept on your own device. It plays best on a PC for now; phone controls are next.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/demo-class.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/demo-class.jpg" alt="The demo’s hero picker: four classes and two bodies, with a thief in the Adept set standing in the Sunken Reef beside the menu" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/demo-fight.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/demo-fight.jpg" alt="A warrior uses Wide Sweep on a Coral Crab in the Sunken Reef while a Sea Imp waits on a ledge; damage numbers float above the crab" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
 
       <article class="entry glow reveal">
         <span class="node" aria-hidden="true"></span>
@@ -1048,7 +1119,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 <footer>
   <div class="wrap">
     <div class="ornament"><img class="pixel" src="images/icon-48.png" width="34" height="34" alt=""></div>
-    <div>Classic MMORPG Adventure · devlog · v0.270 · Godot 4.7<br>Independent project.</div>
+    <div>Classic MMORPG Adventure · devlog · v0.276 · Godot 4.7<br>Independent project.</div>
     <a class="to-top" href="#top">↑ Back to top</a>
   </div>
 </footer>
@@ -2194,6 +2265,56 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 
 
 
+})();
+</script>
+<script>
+(function(){
+  var stage = document.getElementById('demo-stage'), play = document.getElementById('demo-play');
+  var tools = document.getElementById('demo-tools'), full = document.getElementById('demo-full'), close = document.getElementById('demo-close');
+  if (!stage || !play) return;
+  var cover = stage.innerHTML, frame = null;
+  function start(){
+    frame = document.createElement('iframe');
+    frame.src = 'demo/index.html';
+    frame.title = 'Classic MMORPG Adventure: gameplay demo';
+    frame.allow = 'fullscreen; autoplay';
+    frame.setAttribute('allowfullscreen', '');
+    stage.innerHTML = '';
+    stage.appendChild(frame);
+    var corner = document.createElement('div');
+    corner.className = 'demo-corner';
+    corner.innerHTML = '<button type="button" data-act="big">Enlarge</button><button type="button" data-act="full">Full screen</button>';
+    corner.addEventListener('click', function(e){
+      var act = e.target && e.target.getAttribute('data-act');
+      if (act === 'big') toggleBig(e.target);
+      if (act === 'full') goFull();
+    });
+    stage.appendChild(corner);
+    tools.hidden = false;
+    setTimeout(function(){ frame.focus(); }, 300);
+  }
+  play.addEventListener('click', start);
+  function goFull(){
+    var el = stage;
+    (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    if (frame) frame.focus();
+  }
+  function toggleBig(btn){
+    var on = !stage.classList.contains('big');
+    stage.classList.toggle('big', on);
+    document.body.classList.toggle('demo-big', on);
+    if (btn) btn.textContent = on ? 'Shrink' : 'Enlarge';
+    if (frame) frame.focus();
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && stage.classList.contains('big')) toggleBig(stage.querySelector('[data-act="big"]'));
+  });
+  full.addEventListener('click', goFull);
+  close.addEventListener('click', function(){
+    if (stage.classList.contains('big')) toggleBig(null);
+    stage.innerHTML = cover; frame = null; tools.hidden = true;
+    document.getElementById('demo-play').addEventListener('click', start);
+  });
 })();
 </script>
 </body>
