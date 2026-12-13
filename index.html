@@ -539,6 +539,8 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
   will-change:transform,opacity;
 }
 .critter.show{opacity:1}
+/* 2x art shown smaller (the new monster strips, the heroes, skill effects): smooth downscale keeps every pixel's detail */
+.critter.smooth,.critter.skit-hero,.critter-fx.skillfx{image-rendering:auto}
 .critter.ground{transform-origin:center bottom}
 .critter-queen-wrap{
   position:absolute;left:0;top:0;opacity:0;transition:opacity .8s ease;pointer-events:none;
@@ -1218,31 +1220,32 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     // Monster strips: the game's own walk loops (8 frames, 2x size for sharp screens), one per monster in the game.
     // Pet sheets are the game's own strips: standing 0-2, the same with eyes shut 3-5, moving 6-11.
     var META = {
-slimelet: {w:42, h:42, n:8, fps:5, sheet:'m_slimelet.png', sw:42},
-      cave_slime: {w:60, h:44, n:8, fps:4, sheet:'m_cave_slime.png', sw:60},
-      bubble_slime: {w:44, h:44, n:8, fps:6, sheet:'m_bubble_slime.png', sw:44},
-      bog_slime: {w:47, h:46, n:8, fps:4.5, sheet:'m_bog_slime.png', sw:47},
-      moss_slime: {w:45, h:42, n:8, fps:5, sheet:'m_moss_slime.png', sw:45},
-      rotten_cap: {w:48, h:50, n:8, fps:4.5, sheet:'m_rotten_cap.png', sw:48},
-      capshroom: {w:50, h:50, n:8, fps:5, sheet:'m_capshroom.png', sw:50},
-      spore_puff: {w:37, h:44, n:8, fps:5, sheet:'m_spore_puff.png', sw:37},
-      mushroom_brute: {w:65, h:66, n:8, fps:4, sheet:'m_mushroom_brute.png', sw:65},
-      sand_crab: {w:46, h:38, n:8, fps:9, sheet:'m_sand_crab.png', sw:46},
-      reef_crab: {w:48, h:40, n:8, fps:5, sheet:'m_reef_crab.png', sw:48},
-      coral_crab: {w:48, h:42, n:8, fps:4.5, sheet:'m_coral_crab.png', sw:48},
-      pinchclaw: {w:46, h:40, n:8, fps:6, sheet:'m_pinchclaw.png', sw:46},
-      tiny_imp: {w:46, h:46, n:8, fps:6, sheet:'m_tiny_imp.png', sw:46},
-      beach_imp: {w:50, h:50, n:8, fps:12, sheet:'m_beach_imp.png', sw:50},
-      sea_imp: {w:52, h:50, n:8, fps:6, sheet:'m_sea_imp.png', sw:52},
-      grumpy_imp: {w:53, h:52, n:8, fps:7, sheet:'m_grumpy_imp.png', sw:53},
-      marsh_imp: {w:56, h:52, n:8, fps:7, sheet:'m_marsh_imp.png', sw:56},
-      pirate_pup: {w:56, h:54, n:8, fps:12, sheet:'m_pirate_pup.png', sw:56},
-      mud_boogy: {w:58, h:56, n:8, fps:4, sheet:'m_mud_boogy.png', sw:58},
-      bumblekin: {w:52, h:50, n:8, fps:6, sheet:'m_bumblekin.png', sw:52},
-      happy_bumblekin: {w:52, h:50, n:8, fps:6, sheet:'m_happy_bumblekin.png', sw:52},
+      slimelet: {w:30, h:30, n:8, fps:5, sheet:'m_slimelet.png', sw:30},
+      cave_slime: {w:51, h:38, n:8, fps:4, sheet:'m_cave_slime.png', sw:51},
+      bubble_slime: {w:42, h:41, n:8, fps:6, sheet:'m_bubble_slime.png', sw:42},
+      bog_slime: {w:42, h:41, n:8, fps:4.5, sheet:'m_bog_slime.png', sw:42},
+      moss_slime: {w:44, h:41, n:8, fps:5, sheet:'m_moss_slime.png', sw:44},
+      rotten_cap: {w:53, h:56, n:8, fps:4.5, sheet:'m_rotten_cap.png', sw:53},
+      capshroom: {w:38, h:38, n:8, fps:5, sheet:'m_capshroom.png', sw:38},
+      spore_puff: {w:26, h:30, n:8, fps:5, sheet:'m_spore_puff.png', sw:26},
+      mushroom_brute: {w:63, h:64, n:8, fps:4, sheet:'m_mushroom_brute.png', sw:63},
+      sand_crab: {w:50, h:41, n:8, fps:9, sheet:'m_sand_crab.png', sw:50},
+      reef_crab: {w:54, h:45, n:8, fps:5, sheet:'m_reef_crab.png', sw:54},
+      coral_crab: {w:70, h:60, n:8, fps:4.5, sheet:'m_coral_crab.png', sw:70},
+      pinchclaw: {w:43, h:38, n:8, fps:6, sheet:'m_pinchclaw.png', sw:43},
+      tiny_imp: {w:41, h:41, n:8, fps:6, sheet:'m_tiny_imp.png', sw:41},
+      beach_imp: {w:42, h:41, n:8, fps:12, sheet:'m_beach_imp.png', sw:42},
+      sea_imp: {w:42, h:41, n:8, fps:6, sheet:'m_sea_imp.png', sw:42},
+      grumpy_imp: {w:42, h:41, n:8, fps:7, sheet:'m_grumpy_imp.png', sw:42},
+      marsh_imp: {w:44, h:41, n:8, fps:7, sheet:'m_marsh_imp.png', sw:44},
+      pirate_pup: {w:36, h:34, n:8, fps:12, sheet:'m_pirate_pup.png', sw:36},
+      mud_boogy: {w:54, h:52, n:8, fps:4, sheet:'m_mud_boogy.png', sw:54},
+      bumblekin: {w:43, h:41, n:8, fps:6, sheet:'m_bumblekin.png', sw:43},
+      happy_bumblekin: {w:42, h:41, n:8, fps:6, sheet:'m_happy_bumblekin.png', sw:42},
       angry_bumblekin: {w:57, h:52, n:8, fps:6, sheet:'m_angry_bumblekin.png', sw:57},
-      ghost_puff: {w:45, h:48, n:8, fps:5, sheet:'m_ghost_puff.png', sw:45},
-      queen_honeywing: {w:159, h:150, n:8, fps:8, sheet:'m_queen_honeywing.png', sw:159},
+      ghost_puff: {w:32, h:34, n:8, fps:5, sheet:'m_ghost_puff.png', sw:32},
+      queen_honeywing: {w:128, h:121, n:8, fps:8, sheet:'m_queen_honeywing.png', sw:128},
+      captain_saltbeard: {w:96, h:124, n:18, fps:6, sheet:'m_captain_saltbeard.png', sw:96},
       cat:    {w:76, h:65, n:12, sheet:'pet_cat.png'},
       dog:    {w:76, h:56, n:12, sheet:'pet_dog.png'},
       bunny:  {w:66, h:64, n:12, sheet:'pet_bunny.png'},
@@ -1266,7 +1269,7 @@ slimelet: {w:42, h:42, n:8, fps:5, sheet:'m_slimelet.png', sw:42},
     function sprite(kind, onGround){
       var m = META[kind];
       var el = document.createElement('div');
-      el.className = 'critter' + (onGround ? ' ground' : '');
+      el.className = 'critter' + (onGround ? ' ground' : '') + (m.sw ? ' smooth' : '');
       el.style.width = m.w + 'px';
       el.style.height = m.h + 'px';
       el.style.backgroundImage = 'url("' + BASE + (m.sheet || kind + '_sheet.png') + '")';
@@ -1794,6 +1797,348 @@ slimelet: {w:42, h:42, n:8, fps:5, sheet:'m_slimelet.png', sw:42},
       return a;
     }
 
+
+    // ---- hero skits (plan 19 DV1): Adept heroes from the game's own paper doll, their real skill effects ----
+    // The doll is drawn at SC of its canvas; walk speed follows the stride (doll_config walk: 16 fps at 98 world px/s),
+    // attacks play once at 24 fps and land on the contact frame, jumps pick their frame from the rise and fall.
+    var HERO = {"heroes":{"warrior_f":{"cls":"warrior","attack":"punch_side","anims":{"idle_side":{"w":172,"h":172,"n":8,"foot":140},"walk_side":{"w":152,"h":152,"n":8,"foot":131},"jump_side":{"w":160,"h":160,"n":7,"foot":134},"punch_side":{"w":152,"h":152,"n":8,"foot":130},"idle_front":{"w":172,"h":172,"n":8,"foot":138},"prone_side":{"w":152,"h":152,"n":8,"foot":130}},"sc":0.619},"warrior_m":{"cls":"warrior","attack":"punch_side","anims":{"idle_side":{"w":144,"h":144,"n":8,"foot":117},"walk_side":{"w":144,"h":144,"n":8,"foot":117},"jump_side":{"w":128,"h":128,"n":8,"foot":108},"punch_side":{"w":144,"h":144,"n":8,"foot":117},"idle_front":{"w":144,"h":144,"n":8,"foot":117},"prone_side":{"w":144,"h":144,"n":9,"foot":118}},"sc":0.7222},"archer_f":{"cls":"archer","attack":"bow_side","anims":{"idle_side":{"w":172,"h":172,"n":8,"foot":141},"walk_side":{"w":152,"h":152,"n":8,"foot":131},"jump_side":{"w":160,"h":160,"n":7,"foot":135},"bow_side":{"w":172,"h":172,"n":10,"foot":141},"idle_front":{"w":172,"h":172,"n":8,"foot":140},"prone_side":{"w":152,"h":152,"n":8,"foot":131}},"sc":0.619},"archer_m":{"cls":"archer","attack":"bow_side","anims":{"idle_side":{"w":144,"h":144,"n":8,"foot":117},"walk_side":{"w":144,"h":144,"n":8,"foot":117},"jump_side":{"w":128,"h":128,"n":8,"foot":108},"bow_side":{"w":144,"h":144,"n":11,"foot":117},"idle_front":{"w":144,"h":144,"n":8,"foot":117},"prone_side":{"w":144,"h":144,"n":9,"foot":117}},"sc":0.7222},"thief_f":{"cls":"thief","attack":"throw_side","anims":{"idle_side":{"w":172,"h":172,"n":8,"foot":140},"walk_side":{"w":152,"h":152,"n":8,"foot":131},"jump_side":{"w":160,"h":160,"n":7,"foot":134},"throw_side":{"w":172,"h":172,"n":11,"foot":140},"idle_front":{"w":172,"h":172,"n":8,"foot":139},"prone_side":{"w":152,"h":152,"n":8,"foot":130}},"sc":0.619},"thief_m":{"cls":"thief","attack":"throw_side","anims":{"idle_side":{"w":144,"h":144,"n":8,"foot":117},"walk_side":{"w":144,"h":144,"n":8,"foot":117},"jump_side":{"w":128,"h":128,"n":8,"foot":108},"throw_side":{"w":144,"h":144,"n":7,"foot":118},"idle_front":{"w":144,"h":144,"n":8,"foot":117},"prone_side":{"w":144,"h":144,"n":9,"foot":117}},"sc":0.7222},"magic_f":{"cls":"magic","attack":"punch_side","anims":{"idle_side":{"w":172,"h":172,"n":8,"foot":140},"walk_side":{"w":152,"h":152,"n":8,"foot":131},"jump_side":{"w":160,"h":160,"n":7,"foot":134},"punch_side":{"w":152,"h":152,"n":8,"foot":130},"idle_front":{"w":172,"h":172,"n":8,"foot":138},"prone_side":{"w":152,"h":152,"n":8,"foot":130}},"sc":0.619},"magic_m":{"cls":"magic","attack":"throw_side","anims":{"idle_side":{"w":144,"h":144,"n":8,"foot":117},"walk_side":{"w":144,"h":144,"n":8,"foot":117},"jump_side":{"w":128,"h":128,"n":8,"foot":108},"throw_side":{"w":144,"h":144,"n":7,"foot":118},"idle_front":{"w":144,"h":144,"n":8,"foot":117},"prone_side":{"w":144,"h":144,"n":9,"foot":117}},"sc":0.7222}},"fx":{"warrior_basic":{"cast":{"src":"warrior_basic_cast.png","w":56,"h":60,"n":7,"ms":60,"off":[26,-26],"add":false,"loop":false},"hit":{"src":"warrior_basic_hit.png","w":26,"h":28,"n":5,"ms":50,"off":[0,0],"add":false,"loop":false}},"power_strike":{"hit":{"src":"power_strike_hit.png","w":56,"h":62,"n":7,"ms":50,"off":[0,0],"add":false,"loop":false}},"slash_blast":{"cast":{"src":"slash_blast_cast.png","w":70,"h":44,"n":6,"ms":60,"off":[34,-26],"add":false,"loop":false},"hit":{"src":"slash_blast_hit.png","w":28,"h":26,"n":7,"ms":50,"off":[0,0],"add":false,"loop":false}},"archer_basic":{"cast":{"src":"archer_basic_cast.png","w":24,"h":20,"n":7,"ms":55,"off":[12,-28],"add":false,"loop":false},"projectile":{"src":"archer_basic_projectile.png","w":32,"h":12,"n":6,"ms":70,"off":[0,0],"add":false,"loop":true},"hit":{"src":"archer_basic_hit.png","w":26,"h":22,"n":4,"ms":55,"off":[0,0],"add":false,"loop":false}},"arrow_blow":{"cast":{"src":"arrow_blow_cast.png","w":28,"h":26,"n":7,"ms":55,"off":[14,-28],"add":false,"loop":false},"projectile":{"src":"arrow_blow_projectile.png","w":28,"h":12,"n":6,"ms":70,"off":[0,0],"add":false,"loop":true},"hit":{"src":"arrow_blow_hit.png","w":64,"h":62,"n":9,"ms":50,"off":[0,0],"add":false,"loop":false}},"thief_basic":{"cast":{"src":"thief_basic_cast.png","w":50,"h":46,"n":7,"ms":50,"off":[24,-26],"add":false,"loop":false},"hit":{"src":"thief_basic_hit.png","w":24,"h":18,"n":7,"ms":45,"off":[0,0],"add":false,"loop":false}},"lucky_strike":{"cast":{"src":"lucky_strike_cast.png","w":58,"h":56,"n":7,"ms":55,"off":[28,-26],"add":false,"loop":false},"hit":{"src":"lucky_strike_hit.png","w":24,"h":18,"n":7,"ms":45,"off":[0,0],"add":false,"loop":false}},"lucky_star":{"hit":{"src":"lucky_star_hit.png","w":48,"h":42,"n":7,"ms":50,"off":[0,0],"add":false,"loop":false}},"magician_basic":{"cast":{"src":"magician_basic_cast.png","w":26,"h":26,"n":7,"ms":55,"off":[12,-26],"add":false,"loop":false},"projectile":{"src":"magician_basic_projectile.png","w":26,"h":10,"n":6,"ms":70,"off":[0,0],"add":false,"loop":true},"hit":{"src":"magician_basic_hit.png","w":24,"h":24,"n":7,"ms":50,"off":[0,0],"add":false,"loop":false}},"energy_bolt":{"cast":{"src":"energy_bolt_cast.png","w":24,"h":22,"n":6,"ms":60,"off":[12,-26],"add":false,"loop":false},"projectile":{"src":"energy_bolt_projectile.png","w":28,"h":12,"n":6,"ms":70,"off":[0,0],"add":false,"loop":true},"hit":{"src":"energy_bolt_hit.png","w":64,"h":64,"n":9,"ms":50,"off":[0,0],"add":false,"loop":false}},"slow_burn":{"hit":{"src":"slow_burn_hit.png","w":28,"h":60,"n":7,"ms":80,"off":[0,-10],"add":false,"loop":false}}}};
+    var HBASE = 'images/heroes/', K = 1.25;   // K: page px per game world px (the monsters use the same: a 52 px hero shows 65 px)
+    function heroFeetY(){ return H - 14; }
+    function hero(id){
+      var d = HERO.heroes[id], el = document.createElement('div'), SC = d.sc;   // the game's doll scale x K
+      el.className = 'critter ground skit-hero';
+      root.appendChild(el);
+      requestAnimationFrame(function(){ el.classList.add('show'); });
+      var h = {id:id, d:d, el:el, x:0, lift:0, face:1, anim:'', a:null, frame:-1, acc:0, fps:5, mode:'loop', done:false,
+               dead:false, sx:1, sy:1, rot:0, onFrame:null};
+      h.play = function(anim, fps, mode){
+        if (!d.anims[anim]) anim = 'idle_side';
+        if (anim !== h.anim) {
+          h.anim = anim; h.a = d.anims[anim];
+          el.style.width = (h.a.w * SC) + 'px';
+          el.style.height = (h.a.h * SC) + 'px';
+          el.style.backgroundImage = 'url("' + HBASE + id + '_' + anim + '.png")';
+          el.style.backgroundSize = (h.a.w * h.a.n * SC) + 'px ' + (h.a.h * SC) + 'px';
+          h.frame = -1;
+        }
+        h.fps = fps || 5; h.mode = mode || 'loop'; h.acc = 0; h.done = false;
+        if (h.mode !== 'loop') h.frame = -1;
+        h.setFrame(0);
+      };
+      h.setFrame = function(f){
+        if (f === h.frame) return;
+        h.frame = f;
+        el.style.backgroundPosition = (-f * h.a.w * SC) + 'px 0px';
+        if (h.onFrame) h.onFrame(f);
+      };
+      h.tick = function(dt){
+        if (h.mode === 'hold') return;
+        h.acc += dt;
+        var step = 1000 / h.fps;
+        while (h.acc >= step) {
+          h.acc -= step;
+          var nf = h.frame + 1;
+          if (nf >= h.a.n) { if (h.mode === 'loop') nf = 0; else { nf = h.a.n - 1; h.done = true; h.mode = 'hold'; } }
+          h.setFrame(nf);
+          if (h.mode === 'hold') break;
+        }
+      };
+      h.walkFps = function(speed){ return Math.max(6, Math.min(24, 16 * speed / (98 * K))); };
+      h.put = function(){
+        var a = h.a, w = a.w * SC;
+        var y = heroFeetY() - a.foot * SC - h.lift;
+        el.style.transform = 'translate3d(' + Math.round(h.x - w / 2) + 'px,' + Math.round(y) + 'px,0) rotate(' +
+          h.rot.toFixed(1) + 'deg) scale(' + (h.face * h.sx).toFixed(3) + ',' + h.sy.toFixed(3) + ')';
+      };
+      h.top = function(){ return heroFeetY() - 52 * K - 10 - h.lift; };   // just above the head, for "!" and sweat drops
+      h.remove = function(){ if (el.parentNode) el.remove(); h.dead = true; };
+      h.play('idle_side', 5, 'loop');
+      return h;
+    }
+
+    // A skill effect strip at a hero's hands (cast), on a target (hit), or flying between them (projectile).
+    function skillFx(sid, part, x, y, face, opts){
+      var p = HERO.fx[sid] && HERO.fx[sid][part];
+      if (!p) return null;
+      opts = opts || {};
+      var el = document.createElement('div');
+      el.className = 'critter-fx skillfx';
+      var s = K;                                        // effect art is drawn at game world size
+      el.style.width = (p.w * s) + 'px'; el.style.height = (p.h * s) + 'px';
+      el.style.backgroundImage = 'url("' + HBASE + 'fx/' + p.src + '")';
+      el.style.backgroundSize = (p.w * p.n * s) + 'px ' + (p.h * s) + 'px';
+      if (p.add) el.style.mixBlendMode = 'screen';
+      root.appendChild(el);
+      var o = {el:el, p:p, x:x + (opts.noOffset ? 0 : face * p.off[0] * K), y:y + (opts.noOffset ? 0 : p.off[1] * K), face:face, t:0,
+               vx:opts.vx || 0, tx:opts.tx, onArrive:opts.onArrive, dead:false};
+      o.update = function(dt){
+        o.t += dt;
+        var f = Math.floor(o.t / p.ms);
+        if (f >= p.n) { if (p.loop || o.vx) f = f % p.n; else { el.remove(); o.dead = true; return false; } }
+        el.style.backgroundPosition = (-f * p.w * s) + 'px 0px';
+        if (o.vx) {
+          o.x += o.vx * dt / 1000;
+          if (o.tx !== undefined && (o.vx > 0 ? o.x >= o.tx : o.x <= o.tx)) { el.remove(); o.dead = true; if (o.onArrive) o.onArrive(); return false; }
+          if (o.x < -200 || o.x > W + 200) { el.remove(); o.dead = true; return false; }
+        }
+        el.style.transform = 'translate3d(' + Math.round(o.x - p.w * s / 2) + 'px,' + Math.round(o.y - p.h * s / 2) + 'px,0) scale(' + o.face + ',1)';
+        return true;
+      };
+      o.update(0);
+      actors.push(o);
+      return o;
+    }
+    // The class's moves: [skill id, has a flying projectile]
+    var MOVES = {
+      warrior: [['warrior_basic', false], ['power_strike', false], ['slash_blast', false]],
+      archer: [['archer_basic', true], ['arrow_blow', true]],
+      thief: [['thief_basic', false], ['lucky_strike', false], ['lucky_star', false]],
+      magic: [['magician_basic', true], ['energy_bolt', true], ['slow_burn', false]]
+    };
+    function pickMove(h){ var m = MOVES[h.d.cls]; return m[(Math.random() * m.length) | 0]; }
+
+    // A hero attacks target (a monster actor): the attack plays once; at the contact frame the cast effect shows and
+    // either a projectile flies to the target or the hit lands at once. onHit(target) runs when it lands.
+    function attack(h, target, onHit){
+      var mv = pickMove(h), sid = mv[0], n = h.d.anims[h.d.attack].n;
+      var contact = Math.max(1, Math.round(n * .55));
+      h.play(h.d.attack, 24, 'once');
+      h.onFrame = function(f){
+        if (f !== contact) return;
+        h.onFrame = null;
+        var hx = h.x, hy = heroFeetY() - 30 - h.lift;
+        skillFx(sid, 'cast', hx, hy, h.face);
+        var tx = target.x + target.m.w / 2, ty = target.y + target.m.h / 2 - target.lift;
+        function land(){ skillFx(sid, 'hit', tx, ty, h.face, {noOffset:true}); if (onHit) onHit(target, sid); }
+        if (mv[1] && HERO.fx[sid].projectile) skillFx(sid, 'projectile', hx + h.face * 24, hy, h.face, {vx:h.face * 420, tx:tx, onArrive:land, noOffset:true});
+        else setTimeout(land, 90);
+      };
+    }
+    function flinch(m, dir){                           // a monster is hit: flash, squash, knock back
+      m.el.style.filter = 'brightness(2.2)';
+      setTimeout(function(){ m.el.style.filter = ''; }, 110);
+      m.sx = 1.25; m.sy = .78; m.kick = dir * 22;
+    }
+    function shout(x, y, text){ fx('bang', x - 4, y, {vy:-16, ms:850, s0:.6, s1:1.2, text:text || '!'}); }
+    function sweat(x, y){ fx('spore', x, y, {vx:rnd(-14, 14), vy:-26, ms:700, s0:.9, s1:.5}); }
+
+    // A ground monster the skit drives itself (no own act).
+    function puppet(kind, x, face){
+      var m = sprite(kind, true);
+      m.x = x; m.face = face; m.kick = 0; m.update = function(){ return !m.dead; };
+      return m;
+    }
+    function puppetTick(m, dt, vx, hop){
+      loop4(m, dt);
+      m.x += (vx + m.kick) * dt / 1000;
+      m.kick *= Math.pow(.02, dt / 1000);
+      m.sx += (1 - m.sx) * Math.min(1, dt / 120); m.sy += (1 - m.sy) * Math.min(1, dt / 120);
+      if (hop) { m.hopT = (m.hopT || 0) + dt; m.lift = Math.abs(Math.sin(m.hopT / 140)) * hop; }
+      put(m);
+    }
+    function heroIds(cls){ return Object.keys(HERO.heroes).filter(function(k){ return !cls || HERO.heroes[k].cls === cls; }); }
+    function anyHero(cls){ var ids = heroIds(cls); return ids[(Math.random() * ids.length) | 0]; }
+
+    // Skit 1: a hero chases a slime, swings, the slime squeaks away; the third time it escapes and the hero shrugs.
+    function skitChase(){
+      var d = side(), h = hero(anyHero()), kinds = ['slimelet', 'cave_slime', 'bubble_slime', 'bog_slime'];
+      var m = puppet(kinds[(Math.random() * kinds.length) | 0], d > 0 ? -60 : W + 10, d);
+      h.face = d; h.x = d > 0 ? -140 : W + 140;
+      var phase = 'chase', st = 0, tries = 0, speed = 95;
+      h.play('walk_side', h.walkFps(speed));
+      var ctl = {update:function(dt){
+        st += dt; h.tick(dt);
+        var gap = (m.x + m.m.w / 2 - h.x) * d;
+        if (phase === 'chase') {
+          h.x += d * speed * dt / 1000;
+          puppetTick(m, dt, d * 60, 10);
+          if (gap < 70 && h.x > 80 && h.x < W - 80 && m.x > 40 && m.x < W - 100) { phase = 'swing'; st = 0; tries++;
+            attack(h, m, function(t){ flinch(t, d); shout(t.x + t.m.w / 2, t.y - 20); });
+          }
+        } else if (phase === 'swing') {
+          puppetTick(m, dt, d * 150, 16);
+          if (h.done) {
+            if (tries >= 3) { phase = 'shrug'; st = 0; h.play('idle_front', 5); }
+            else { phase = 'chase'; h.play('walk_side', h.walkFps(speed)); }
+          }
+        } else if (phase === 'shrug') {
+          puppetTick(m, dt, d * 180, 16);
+          if (st > 1300) { phase = 'leave'; h.face = d; h.play('walk_side', h.walkFps(70)); }
+        } else {
+          h.x += d * 70 * dt / 1000;
+          puppetTick(m, dt, d * 180, 16);
+        }
+        h.put();
+        if ((d > 0 ? h.x > W + 160 : h.x < -160) && (d > 0 ? m.x > W + 60 : m.x < -m.m.w - 60)) { h.remove(); remove(m); this.dead = true; return false; }
+        return true;
+      }, dead:false};
+      actors.push(ctl);
+      return ctl;
+    }
+
+    // Skit 2: a party chases three slimes, the archer shoots and the mage casts... then Captain Saltbeard stomps in,
+    // everyone freezes, shouts, and runs the other way. The slimes hop happily after the Captain.
+    function skitParty(){
+      var d = side(), ids = [anyHero('warrior'), anyHero('archer'), anyHero('magic'), anyHero('thief')];
+      if (Math.random() < .35) ids.pop();
+      var heroes = ids.map(function(id, i){ var h = hero(id); h.face = d; h.x = (d > 0 ? -120 : W + 120) - d * i * 70; h.play('walk_side', h.walkFps(90)); return h; });
+      var slimes = ['slimelet', 'slimelet', 'moss_slime'].map(function(k, i){ return puppet(k, (d > 0 ? 80 : W - 140) + d * i * 55, d); });
+      var cap = null, phase = 'chase', st = 0, shots = 0;
+      var ctl = {update:function(dt){
+        st += dt;
+        heroes.forEach(function(h){ h.tick(dt); });
+        if (phase === 'chase') {
+          heroes.forEach(function(h){ if (h.anim === 'walk_side') h.x += d * 90 * dt / 1000; else if (h.done) h.play('walk_side', h.walkFps(90)); });
+          slimes.forEach(function(s){ puppetTick(s, dt, d * 62, 12); });
+          if (st > 1400 && shots < heroes.length) {           // each hero takes one shot, staggered
+            var h = heroes[shots++], t = slimes[(Math.random() * slimes.length) | 0];
+            attack(h, t, function(tt){ flinch(tt, d); });
+            st = 1000;
+          }
+          var lead = slimes[slimes.length - 1];
+          if (shots >= heroes.length && (d > 0 ? lead.x > W * .62 : lead.x < W * .38)) {
+            phase = 'captain'; st = 0;
+            cap = puppet('captain_saltbeard', d > 0 ? W + 20 : -META.captain_saltbeard.w - 20, -d);
+          }
+        } else if (phase === 'captain') {
+          puppetTick(cap, dt, -d * 55, 0);
+          slimes.forEach(function(s){ puppetTick(s, dt, 0, 6); });
+          heroes.forEach(function(h){ if (h.anim === 'walk_side') { h.x += d * 40 * dt / 1000; } else if (h.done) h.play('idle_side', 5); });
+          if (st > 900 && !ctl.froze) {
+            ctl.froze = true;
+            heroes.forEach(function(h, i){ setTimeout(function(){ h.play('idle_front', 5); shout(h.x, h.top()); }, i * 110); });
+          }
+          if (st > 2100) {
+            phase = 'flee'; st = 0;
+            heroes.forEach(function(h, i){ h.face = -d; h.play('walk_side', h.walkFps(175)); h.jumpAt = i === 1 ? 400 : -1; });
+          }
+        } else {
+          puppetTick(cap, dt, -d * (st > 1800 ? 150 : 70), 0);   // a few stomps, then he marches after them
+          slimes.forEach(function(s){ puppetTick(s, dt, -d * (st > 1800 ? 140 : 60), 18); s.face = -d; });
+          heroes.forEach(function(h){
+            h.x -= d * 175 * dt / 1000;
+            if (h.jumpAt >= 0 && st > h.jumpAt) { h.jumpT = (h.jumpT || 0) + dt; var u = Math.min(1, h.jumpT / 620); h.lift = 46 * 4 * u * (1 - u);
+              if (h.anim !== 'jump_side') h.play('jump_side', 1, 'hold');
+              h.setFrame(u < .35 ? 3 : (u < .6 ? 4 : 5));
+              if (u >= 1) { h.jumpAt = -1; h.lift = 0; h.play('walk_side', h.walkFps(175)); } }
+            if (Math.random() < .03) sweat(h.x, h.top() + 8);
+          });
+        }
+        heroes.forEach(function(h){ h.put(); });
+        var gone = phase === 'flee' && heroes.every(function(h){ return d > 0 ? h.x < -160 : h.x > W + 160; }) &&
+          (d > 0 ? cap.x < -cap.m.w - 40 : cap.x > W + 40);
+        if (gone) { heroes.forEach(function(h){ h.remove(); }); slimes.forEach(remove); remove(cap); this.dead = true; return false; }
+        return true;
+      }, dead:false};
+      actors.push(ctl);
+      return ctl;
+    }
+
+    // Skit 3: a hero shows off a skill at a passing Bumblekin, which tumbles away dizzy. The hero takes a bow (front).
+    function skitShowOff(){
+      var d = side(), h = hero(anyHero(Math.random() < .5 ? 'archer' : 'magic'));
+      h.face = d; h.x = d > 0 ? -120 : W + 120; h.play('walk_side', h.walkFps(80));
+      var b = sprite('bumblekin', false); b.face = -d; b.x = d > 0 ? W + 10 : -b.m.w - 10; b.y = H - 14 - 70;
+      b.update = function(){ return !b.dead; }; b.kick = 0;
+      var phase = 'walk', st = 0, stopX = W * rnd(.3, .45) * (d > 0 ? 1 : -1) + (d > 0 ? 0 : W), spin = 0;
+      var ctl = {update:function(dt){
+        st += dt; h.tick(dt); loop4(b, dt);
+        if (phase === 'walk') {
+          h.x += d * 80 * dt / 1000; b.x -= d * 60 * dt / 1000; b.y = H - 14 - 70 + Math.sin(st / 300) * 6;
+          if (d > 0 ? h.x > stopX : h.x < stopX) { phase = 'aim'; st = 0; h.play('idle_side', 5); }
+        } else if (phase === 'aim') {
+          b.x -= d * 60 * dt / 1000; b.y = H - 14 - 70 + Math.sin(st / 300) * 6;
+          if (Math.abs(b.x + b.m.w / 2 - h.x) < W * .4) { phase = 'shoot'; st = 0;
+            attack(h, b, function(t){ flinch(t, d); spin = 1; shout(t.x + t.m.w / 2, t.y - 16, '?'); }); }
+        } else if (phase === 'shoot') {
+          if (spin) { b.rot = (b.rot || 0) + 900 * dt / 1000; b.x += d * 90 * dt / 1000; b.y -= 20 * dt / 1000; }
+          else b.x -= d * 60 * dt / 1000;
+          if (h.done && spin) { phase = 'bow'; st = 0; h.play('idle_front', 5); }
+        } else {
+          b.rot += 700 * dt / 1000; b.x += d * 110 * dt / 1000; b.y -= 30 * dt / 1000;
+          if (st > 1200 && h.anim !== 'walk_side') { h.face = d; h.play('walk_side', h.walkFps(80)); }
+          if (h.anim === 'walk_side') h.x += d * 80 * dt / 1000;
+        }
+        b.sx += (1 - b.sx) * Math.min(1, dt / 120); b.sy += (1 - b.sy) * Math.min(1, dt / 120);
+        put(b); h.put();
+        if (phase === 'bow' && (d > 0 ? h.x > W + 160 : h.x < -160)) { h.remove(); remove(b); this.dead = true; return false; }
+        return true;
+      }, dead:false};
+      actors.push(ctl);
+      return ctl;
+    }
+
+    // Skit 4: a thief tiptoes behind a Rotten Cap, which sneezes out spores; the thief leaps back and runs.
+    function skitSneeze(){
+      var d = side(), h = hero(anyHero('thief')), r = puppet('rotten_cap', d > 0 ? W * rnd(.22, .3) : W * rnd(.66, .74), d);
+      h.face = d; h.x = d > 0 ? -60 : W + 60; h.play('walk_side', 9);
+      var phase = 'sneak', st = 0, jt = 0;
+      var ctl = {update:function(dt){
+        st += dt; h.tick(dt);
+        if (phase === 'sneak') {
+          h.x += d * 52 * dt / 1000; h.sy = 1 - .04 * Math.abs(Math.sin(st / 150));   // tiptoe: slow steps, a little crouched
+          puppetTick(r, dt, d * 10, 0);
+          if ((r.x + r.m.w / 2 - h.x) * d < 46) { phase = 'sneeze'; st = 0; h.sy = 1; h.play('idle_side', 5); }
+        } else if (phase === 'sneeze') {
+          puppetTick(r, dt, 0, 0);
+          r.rot = Math.sin(st / 35) * 6 * Math.max(0, 1 - st / 700);
+          if (st > 300 && !ctl.puffed) { ctl.puffed = true;
+            for (var i = 0; i < 9; i++) fx('spore', r.x + r.m.w * rnd(.1, .6), r.y + 8, {vx:-d * rnd(10, 60), vy:rnd(-40, -16), ms:rnd(900, 1500), s0:.8, s1:1.5});
+            shout(h.x, h.top()); }
+          if (st > 750) { phase = 'leap'; st = 0; h.face = -d; h.play('jump_side', 1, 'hold'); r.rot = 0; }
+        } else if (phase === 'leap') {
+          jt += dt; var u = Math.min(1, jt / 560);
+          h.x -= d * 120 * dt / 1000; h.lift = 52 * 4 * u * (1 - u);
+          h.setFrame(u < .3 ? 3 : (u < .62 ? 4 : 5));
+          puppetTick(r, dt, 0, 0);
+          if (u >= 1) { h.lift = 0; phase = 'run'; h.play('walk_side', h.walkFps(170)); }
+        } else {
+          h.x -= d * 170 * dt / 1000;
+          puppetTick(r, dt, d * 22, 0);
+          if (Math.random() < .04) sweat(h.x, h.top() + 8);
+        }
+        h.put();
+        if (phase === 'run' && (d > 0 ? h.x < -160 : h.x > W + 160)) { h.remove(); fadeOut(r); this.dead = true; return false; }
+        return true;
+      }, dead:false};
+      actors.push(ctl);
+      return ctl;
+    }
+
+    // Skit 5: a warrior runs for it with an Angry Bumblekin darting right behind, hops a little in panic.
+    function skitBeeChase(){
+      var d = side(), h = hero(anyHero('warrior')), b = sprite('angry_bumblekin', false);
+      h.face = d; h.x = d > 0 ? -120 : W + 120; h.play('walk_side', h.walkFps(160));
+      b.face = d; b.x = h.x - d * 90; b.update = function(){ return !b.dead; };
+      var st = 0, hopT = -1;
+      var ctl = {update:function(dt){
+        st += dt; h.tick(dt); loop4(b, dt);
+        h.x += d * 160 * dt / 1000;
+        var want = h.x - d * (70 + Math.sin(st / 260) * 30);
+        b.x += (want - b.x - b.m.w / 2) * Math.min(1, dt / 160);
+        b.y = H - 14 - 78 + Math.sin(st / 90) * 4; b.rot = Math.sin(st / 30) * 6;
+        if (hopT < 0 && (d > 0 ? h.x > W * .45 : h.x < W * .55)) { hopT = 0; h.play('jump_side', 1, 'hold'); shout(h.x, h.top()); }
+        if (hopT >= 0 && hopT < 600) { hopT += dt; var u = Math.min(1, hopT / 600); h.lift = 40 * 4 * u * (1 - u); h.setFrame(u < .35 ? 3 : (u < .6 ? 4 : 5));
+          if (u >= 1) { h.lift = 0; h.play('walk_side', h.walkFps(160)); hopT = 9999; } }
+        if (Math.random() < .03) sweat(h.x, h.top() + 8);
+        put(b); h.put();
+        if (d > 0 ? b.x > W + 120 : b.x < -180) { h.remove(); remove(b); this.dead = true; return false; }
+        return true;
+      }, dead:false};
+      actors.push(ctl);
+      return ctl;
+    }
+    var SKITS = [[skitChase, 3], [skitShowOff, 3], [skitSneeze, 2], [skitBeeChase, 2], [skitParty, 2]];
+    var lastSkit = -1;
+    function pickSkit(){
+      var total = 0, i, r;
+      for (i = 0; i < SKITS.length; i++) if (i !== lastSkit) total += SKITS[i][1];
+      r = Math.random() * total;
+      for (i = 0; i < SKITS.length; i++) { if (i === lastSkit) continue; r -= SKITS[i][1]; if (r <= 0) break; }
+      lastSkit = Math.min(i, SKITS.length - 1);
+      return SKITS[lastSkit][0]();
+    }
+
     // ---- who comes out when ----
     var onGround = null, groundCount = 0, flyer = null;
     var nextGround = 2500, nextFlyer = 4500, nextQueen = 26000 + Math.random() * 18000;
@@ -1814,7 +2159,10 @@ slimelet: {w:42, h:42, n:8, fps:5, sheet:'m_slimelet.png', sw:42},
     }
     function spawnGround(){
       groundCount++;
-      onGround = groundCount % 3 === 2 ? pet() : pickMonster();   // two monsters, then a pet
+      var force = (location.search.match(/[?&]skit=(\w+)/) || [])[1];   // ?skit=party plays that skit first (for checking)
+      if (force && groundCount === 1) { var fm = {chase:skitChase, party:skitParty, showoff:skitShowOff, sneeze:skitSneeze, bees:skitBeeChase}[force]; if (fm) { onGround = fm(); return; } }
+      var r = groundCount % 5;                                     // a skit, a monster, a monster, a pet, a monster
+      onGround = r === 1 ? pickSkit() : (r === 4 ? pet() : pickMonster());
     }
     function spawnFlyer(){
       var r = Math.random();
