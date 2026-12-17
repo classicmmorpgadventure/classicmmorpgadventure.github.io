@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://classicmmorpgadventure.github.io/sitemap.xml
+Sitemap: https://neverwick.com/sitemap.xml
