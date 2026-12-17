@@ -5,13 +5,63 @@
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://neverwick.com/images/updates/demo-boss.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/demo-fight.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/windmill-reach.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/high-shelf.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/monster-lineup.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/granny-swing.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/party-pins.jpg</image:loc></image:image>
-    <image:image><image:loc>https://neverwick.com/images/updates/world-map.jpg</image:loc></image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/demo-boss.jpg</image:loc>
+      <image:title>Neverwick gameplay: a warrior faces the Crab Sovereign boss in the Sunken Reef</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/gathering-meadow.jpg</image:loc>
+      <image:title>Leaf Meadow gathering spot: chop trees, mine ore and fish in Neverwick</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/gathering-honey.jpg</image:loc>
+      <image:title>Honey Woods gathering spot at sunset with the great hive tree</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/gathering-cove.jpg</image:loc>
+      <image:title>Sandy Cove gathering spot with palm trees by the sea</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/gathering-mushroom.jpg</image:loc>
+      <image:title>Mushroom Hollow gathering spot: giant glowing mushrooms in a cave</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/demo-fight.jpg</image:loc>
+      <image:title>A warrior uses Wide Sweep on a Coral Crab in the free browser demo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/demo-phone.jpg</image:loc>
+      <image:title>The Neverwick demo on a phone with touch controls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/windmill-reach.jpg</image:loc>
+      <image:title>Windmill Reach town at sunset with a big windmill and honey stalls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/high-shelf.jpg</image:loc>
+      <image:title>High Shelf town with a tall library tower and paper lanterns</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/monster-lineup.jpg</image:loc>
+      <image:title>Every Neverwick monster lined up, from slimes to giant bosses</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/granny-swing.jpg</image:loc>
+      <image:title>Granny Thistle knitting on a swing in Treehouse Village</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/party-pins.jpg</image:loc>
+      <image:title>A party pin and guide line in Leaf Meadow</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/world-map.jpg</image:loc>
+      <image:title>The Neverwick World Map with every region and town</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://neverwick.com/demo/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
