@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://neverwick.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://neverwick.com/images/updates/demo-boss.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/demo-fight.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/windmill-reach.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/high-shelf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/monster-lineup.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/granny-swing.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/party-pins.jpg</image:loc></image:image>
+    <image:image><image:loc>https://neverwick.com/images/updates/world-map.jpg</image:loc></image:image>
   </url>
 </urlset>

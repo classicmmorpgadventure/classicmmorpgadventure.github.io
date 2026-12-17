@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neverwick · Devlog</title>
+<title>Neverwick: a pixel-art online RPG | Devlog and free demo</title>
 <link rel="icon" type="image/png" href="/images/favicon.png" sizes="96x96">
 <link rel="icon" type="image/png" sizes="48x48" href="/images/icon-48.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
-<meta name="description" content="Devlog for Neverwick, a 2D side-scrolling RPG in Godot. What the game is, what’s in the current build, and what’s being worked on next.">
-<meta name="keywords" content="Neverwick, Classic MMORPG Adventure, MMORPG, Godot game, 2D RPG, side scroller, treehouse village, game devlog, indie RPG">
+<meta name="description" content="Neverwick is a side-scrolling online RPG with hand-drawn pixel art: four classes, cozy towns, big bosses, parties and a player market. Play the free demo in your browser.">
+<meta name="keywords" content="Neverwick, online RPG, MMORPG, pixel art RPG, side-scrolling RPG, 2D MMORPG, indie MMORPG, free browser game demo, Classic MMORPG Adventure">
 <meta name="author" content="Neverwick">
 <meta name="robots" content="index, follow">
 <meta name="googlebot" content="index, follow">
 <meta name="theme-color" content="#0c0a12">
 <link rel="canonical" href="https://neverwick.com/">
 
-<!-- Icons (the round slime from the game, v0.160) -->
 <link rel="icon" href="/images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
@@ -23,18 +22,20 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Neverwick">
-<meta property="og:title" content="Neverwick · Devlog">
-<meta property="og:description" content="Devlog for a 2D side-scrolling RPG: build notes, the roadmap, and what the game is about.">
+<meta property="og:title" content="Neverwick: a pixel-art online RPG">
+<meta property="og:description" content="Neverwick is a side-scrolling online RPG with hand-drawn pixel art: four classes, cozy towns, big bosses, parties and a player market. Play the free demo in your browser.">
 <meta property="og:url" content="https://neverwick.com/">
-<meta property="og:image" content="https://neverwick.com/images/hero-bg.jpg">
-<meta property="og:image:alt" content="Treehouse village mood art for Neverwick">
+<meta property="og:image" content="https://neverwick.com/images/updates/demo-boss.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Neverwick gameplay: a warrior faces the Crab Sovereign boss in the Sunken Reef">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Neverwick · Devlog">
-<meta name="twitter:description" content="Devlog for Neverwick. Build notes and roadmap.">
-<meta name="twitter:image" content="https://neverwick.com/images/hero-bg.jpg">
+<meta name="twitter:title" content="Neverwick: a pixel-art online RPG">
+<meta name="twitter:description" content="Neverwick is a side-scrolling online RPG with hand-drawn pixel art: four classes, cozy towns, big bosses, parties and a player market. Play the free demo in your browser.">
+<meta name="twitter:image" content="https://neverwick.com/images/updates/demo-boss.jpg">
 
 <!-- Structured data for search engines -->
 <script type="application/ld+json">
@@ -46,32 +47,45 @@
       "name": "Neverwick",
       "alternateName": ["Neverwick Devlog", "Classic MMORPG Adventure"],
       "url": "https://neverwick.com/",
-      "description": "Official development log and roadmap for Neverwick, a cozy 2D side-scrolling game built with Godot.",
+      "description": "The official devlog for Neverwick, a side-scrolling online RPG with hand-drawn pixel art, with a free demo you can play in your browser.",
       "inLanguage": "en"
     },
     {
       "@type": "VideoGame",
       "name": "Neverwick",
-      "description": "A cozy 2D side-scrolling adventure with class mentors, exploration, combat, and offline progress. Inspired by the feel of classic MMORPG platformers.",
-      "genre": ["RolePlaying", "Adventure", "SideScroller"],
-      "gamePlatform": "PC",
-      "author": { "@type": "Organization", "name": "Neverwick" },
-      "image": "https://neverwick.com/images/og-icon.png",
-      "url": "https://neverwick.com/"
+      "url": "https://neverwick.com/",
+      "description": "Neverwick is a side-scrolling online RPG with hand-drawn pixel art. Make a hero, pick one of four classes (Warrior, Archer, Wizard, Thief), explore cozy towns and six regions, team up in parties, fight bosses and a dungeon, gather, craft and trade on a player market. It's in active development by a solo developer, with a free gameplay demo playable in the browser.",
+      "genre": ["Role-playing game", "MMORPG", "Side-scroller", "Action RPG"],
+      "playMode": ["MultiPlayer", "CoOp"],
+      "gamePlatform": ["PC", "Web browser (demo)", "Android (planned)"],
+      "applicationCategory": "Game",
+      "inLanguage": "en",
+      "image": "https://neverwick.com/images/updates/demo-boss.jpg",
+      "screenshot": [
+        "https://neverwick.com/images/updates/demo-fight.jpg",
+        "https://neverwick.com/images/updates/windmill-reach.jpg",
+        "https://neverwick.com/images/updates/high-shelf.jpg",
+        "https://neverwick.com/images/updates/monster-lineup.jpg",
+        "https://neverwick.com/images/updates/granny-swing.jpg"
+      ],
+      "author": { "@type": "Person", "name": "Neverwick developer" },
+      "logo": "https://neverwick.com/images/og-icon.png"
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Is this MapleStory / IdleOn / Fiesta?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Those are influences. Different game, different world, different art." } },
-        { "@type": "Question", "name": "Can I download and play?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not publicly yet. Builds are still changing too often. When there’s something worth handing out, it’ll show up here." } },
+        { "@type": "Question", "name": "What kind of game is Neverwick?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A side-scrolling online RPG with hand-drawn pixel art. You pick a class, level up, explore towns and regions, fight bosses with a party, gather, craft and trade with other players." } },
+        { "@type": "Question", "name": "Is it a remake of an older game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It’s inspired by the side-scrolling online RPGs a lot of us grew up on, but the world, story and art are all new." } },
+        { "@type": "Question", "name": "Can I play it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "There’s a free demo right on this site, no download needed. The full game isn’t public yet." } },
         { "@type": "Question", "name": "Why the name Neverwick?",
           "acceptedAnswer": { "@type": "Answer", "text": "It used to be called Classic MMORPG Adventure. Neverwick comes from the world of the game itself, and you’ll find out what it means as you play." } },
         { "@type": "Question", "name": "Do pets make you stronger?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Pets have no stats: they follow you, look cute and pick up your drops. Looks never change power in this game." } },
         { "@type": "Question", "name": "Who’s making this?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Solo / small-scale project. This site is the public progress log." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "One person, as a solo project. This site is the public progress log." } }
       ]
     }
   ]
@@ -130,6 +144,7 @@ html{scrollbar-color:var(--gold-dim) var(--bg)}
   border:1px solid var(--gold-dim);background:#06121c;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 .demo-stage img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:saturate(1.05)}
 .demo-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+@media (pointer:coarse) and (orientation:portrait){body.demo-on .demo-stage::after{content:"Turn your phone sideways to play";position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(8,7,12,.92);color:#f3d27a;font-size:18px;pointer-events:none}}
 .demo-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   background:radial-gradient(ellipse at center,rgba(6,18,28,.35),rgba(6,18,28,.75));color:#fff;cursor:pointer;border:0;width:100%;font:inherit}
 .demo-play .big{font-family:var(--f-pixel);font-size:clamp(22px,4vw,34px);color:var(--gold-hi);text-shadow:0 2px 0 rgba(0,0,0,.6)}
@@ -681,13 +696,13 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 <section class="hero" id="top">
   <div class="hero-content">
     <div>
-      <div class="badge rise" style="--d:0"><i></i>Godot 4.7 · build v0.281</div>
+      <div class="badge rise" style="--d:0"><i></i>In development · build v0.281</div>
       <h1>
         <span class="line gilt rise" style="--d:1">Neverwick</span>
       </h1>
       <p class="tagline rise" style="--d:3">
-        Devlog for a 2D side-scrolling RPG I’m building: a town hub, big regions with bosses, parties, classes and quests.
-        This is where you can see what the game is and what changed in the latest builds.
+        A side-scrolling online RPG with hand-drawn pixel art. Pick a class, team up, take on big bosses and explore a world full of secrets.
+        I post what’s new here, and you can play a free demo right on this page.
       </p>
       <div class="hero-actions rise" style="--d:4">
         <a class="btn btn-primary" href="#play">Play the demo <span class="arr" aria-hidden="true">▶</span></a>
@@ -725,7 +740,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     <div class="demo-notes">
       <div><b>Move</b> <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> · <b>Jump</b> <kbd>Space</kbd> · <b>Down + Jump</b> drops off a ledge</div>
       <div><b>Attack</b> <kbd>Ctrl</kbd> or <kbd>J</kbd> (hold it) · <b>Skill</b> <kbd>X</kbd> · <b>Buff</b> <kbd>C</kbd> · <b>Potions</b> <kbd>1</kbd> <kbd>2</kbd></div>
-      <div><b>Between waves</b> pick a boost with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <b>Pause</b> <kbd>Esc</kbd>. Phones get touch controls in a coming update.</div>
+      <div><b>Between waves</b> pick a boost with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <b>Pause</b> <kbd>Esc</kbd>. Phone controls are on the way.</div>
     </div>
   </section>
 
@@ -734,9 +749,9 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       <div class="kicker">The game</div>
       <h2>What it is</h2>
       <p>
-        You make a character, hang around Treehouse Village, head out into the field, fight, gather stuff,
-        and come back to town. There’s a party system, and class mentors once you hit level 10.
-        It’s meant to feel like those older side-scrolling online RPGs a lot of us grew up on, but it isn’t a remake of any of them.
+        Neverwick is an online RPG you play side-on, like the ones a lot of us grew up on, but with its own world, story and art.
+        You make a hero, set out from Treehouse Village, fight and gather your way through six regions, team up with other players
+        for bosses and dungeons, and pick your class from one of four mentors once you hit level 10.
       </p>
     </div>
     <div class="grid">
@@ -768,8 +783,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       </div>
       <div class="card c-sky glow corners reveal" style="--i:2">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/></svg></div>
-        <h3>Engine</h3>
-        <p>Made with Godot 4.7. It’s an online game: you play on a server, and parties work in testing, with passwords, a protected connection and saves the server guards carefully. A public server is not open yet.</p>
+        <h3>Online</h3>
+        <p>It’s an online game: you and your friends play together on the same server, and your hero is kept safe there. Parties already work in testing. There’s no public server yet.</p>
       </div>
     </div>
   </section>
@@ -782,7 +797,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     </div>
     <div class="status-strip">
       <div class="stat glow reveal" style="--i:0"><b data-count="0.281" data-dec="3">0.281</b><span>Build</span></div>
-      <div class="stat glow reveal" style="--i:1"><b data-count="4.7" data-dec="1">4.7</b><span>Godot</span></div>
+      <div class="stat glow reveal" style="--i:1"><b data-count="6" data-dec="0">6</b><span>Regions</span></div>
       <div class="stat glow reveal" style="--i:2"><b data-count="4" data-dec="0">4</b><span>Classes</span></div>
       <div class="stat ok glow reveal" style="--i:3"><b>Playable</b><span>Main game</span></div>
       <div class="stat wip glow reveal" style="--i:4"><b>WIP</b><span>Polish</span></div>
@@ -832,7 +847,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         <div>
           <h3>A demo you can play right now</h3>
           <p>
-            There’s now a small demo you can play right on this page, nothing to install. Pick a Warrior, Archer, Wizard or Thief, either body, dressed in the Adept armor, then pick Normal (six waves and the boss) or Endless (waves that never stop). Your hero moves, jumps and fights just like in the game, with the same skills and their real effects: Wide Sweep, One-Two Shot, Glim Bolt, Lucky Strike, plus each class’s big moment, like the Warrior’s Heavy Swing or the Archer’s Arrow Volley. Between waves you pick a boost. At the end the Crab Sovereign shows up: when it gets angry it slams the ground and sends shockwaves, and a red mark shows where, so you can jump or step away. Your best score is kept on your own device. It plays best on a PC for now; phone controls are next.
+            You can now play a small demo right on this page, nothing to install. Pick a Warrior, Archer, Wizard or Thief, then fight six waves in the Sunken Reef and take on the Crab Sovereign, or try Endless mode. It uses the real game’s heroes, skills and monsters. Between waves you pick a boost, and your best score is saved on your device. Phone controls are on the way.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
             <a href="images/updates/demo-class.jpg" target="_blank" rel="noopener" style="flex:1 1 260px;min-width:0"><img src="images/updates/demo-class.jpg" alt="The demo’s hero picker: four classes and two bodies, with a thief in the Adept set standing in the Sunken Reef beside the menu" width="1280" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
@@ -902,7 +917,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         <div>
           <h3>First real playtest</h3>
           <p>
-            Seven testers each played for about half an hour and wrote down everything that felt off. The first round of fixes is already in. For example, a female hero couldn't finish Violet's "Dressed for it" quest because her starter shirt didn't fit her, and typing certain symbols in your password could kick you out. Both are fixed. I also cleaned up every warning the engine was showing (there were about 150) and fixed a server problem that could be abused. More fixes from the playtest are on the way, plus some changes to how levelling feels.
+            Seven testers each played for about half an hour and wrote down everything that felt off. Most of their top ten is already fixed: levelling is a lot less grindy now, a female hero can finish Violet’s “Dressed for it” quest, crowded maps don’t lag out anymore, and the guide line on the ground stops getting lost. A second round of testing is going on right now.
           </p>
         </div>
       </article>
@@ -1144,7 +1159,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
           <li>Gathering spots in every region: chop trees, mine rocks, fish</li>
           <li>The story quests, rewritten to follow the new story</li>
           <li>Signing in with Google, Discord or Facebook</li>
-          <li>Touch controls so the demo works on phones</li>
+          <li>A trade window and a friends list</li>
         </ul>
       </div>
       <div class="rm-col next glow reveal" style="--i:1">
@@ -1178,24 +1193,28 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     </div>
     <div class="faq">
       <details class="glow reveal" style="--i:0" open>
-        <summary>Is this MapleStory / IdleOn / Fiesta?</summary>
-        <p>No. Those are influences. Different game, different world, different art.</p>
+        <summary>What kind of game is Neverwick?</summary>
+        <p>A side-scrolling online RPG with hand-drawn pixel art. You pick a class, level up, explore towns and regions, fight bosses with a party, gather, craft and trade with other players.</p>
       </details>
       <details class="glow reveal" style="--i:1">
-        <summary>Can I download and play?</summary>
-        <p>Not publicly yet. Builds are still changing too often. When there’s something worth handing out, it’ll show up here.</p>
+        <summary>Is it a remake of an older game?</summary>
+        <p>No. It’s inspired by the side-scrolling online RPGs a lot of us grew up on, but the world, story and art are all new.</p>
       </details>
       <details class="glow reveal" style="--i:2">
+        <summary>Can I play it?</summary>
+        <p>There’s a free demo right on this site, no download needed. The full game isn’t public yet.</p>
+      </details>
+      <details class="glow reveal" style="--i:3">
         <summary>Why the name Neverwick?</summary>
         <p>It used to be called Classic MMORPG Adventure. Neverwick comes from the world of the game itself, and you’ll find out what it means as you play.</p>
       </details>
-      <details class="glow reveal" style="--i:3">
+      <details class="glow reveal" style="--i:4">
         <summary>Do pets make you stronger?</summary>
         <p>No. Pets have no stats: they follow you, look cute and pick up your drops. Looks never change power in this game.</p>
       </details>
-      <details class="glow reveal" style="--i:4">
+      <details class="glow reveal" style="--i:5">
         <summary>Who’s making this?</summary>
-        <p>Solo / small-scale project. This site is the public progress log.</p>
+        <p>One person, as a solo project. This site is the public progress log.</p>
       </details>
     </div>
   </section>
@@ -1205,7 +1224,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 <footer>
   <div class="wrap">
     <div class="ornament"><img class="pixel" src="images/icon-48.png" width="34" height="34" alt=""></div>
-    <div>Neverwick · devlog · v0.281 · Godot 4.7<br>Independent project.</div>
+    <div>Neverwick · devlog · v0.281<br>Independent project.</div>
     <a class="to-top" href="#top">↑ Back to top</a>
   </div>
 </footer>
@@ -2368,6 +2387,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
   var tools = document.getElementById('demo-tools'), full = document.getElementById('demo-full'), close = document.getElementById('demo-close');
   if (!stage || !play) return;
   var cover = stage.innerHTML, frame = null;
+  var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   function start(){
     frame = document.createElement('iframe');
     frame.src = 'demo/index.html';
@@ -2386,12 +2406,15 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     stage.appendChild(corner);
     tools.hidden = false;
     document.body.classList.add('demo-on');   // the page's critters rest while the demo plays
+    if (phone) goFull();                       // phones: full screen and sideways straight away
     setTimeout(function(){ frame.focus(); }, 300);
   }
   play.addEventListener('click', start);
   function goFull(){
     var el = stage;
-    (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    var p = (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    var turn = function(){ try { screen.orientation.lock('landscape').catch(function(){}); } catch (e) {} };
+    if (p && p.then) p.then(turn, function(){}); else turn();
     if (frame) frame.focus();
   }
   function toggleBig(btn){
