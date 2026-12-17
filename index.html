@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classic MMORPG Adventure — Devlog</title>
+<title>Neverwick · Devlog</title>
 <link rel="icon" type="image/png" href="/images/favicon.png" sizes="96x96">
 <link rel="icon" type="image/png" sizes="48x48" href="/images/icon-48.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180">
-<meta name="description" content="Devlog for Classic MMORPG Adventure, a 2D side-scrolling RPG in Godot. What the game is, what’s in the current build, and what’s being worked on next.">
-<meta name="keywords" content="Classic MMORPG Adventure, MMORPG, Godot game, 2D RPG, side scroller, treehouse village, game devlog, indie RPG">
-<meta name="author" content="Classic MMORPG Adventure">
+<meta name="description" content="Devlog for Neverwick, a 2D side-scrolling RPG in Godot. What the game is, what’s in the current build, and what’s being worked on next.">
+<meta name="keywords" content="Neverwick, Classic MMORPG Adventure, MMORPG, Godot game, 2D RPG, side scroller, treehouse village, game devlog, indie RPG">
+<meta name="author" content="Neverwick">
 <meta name="robots" content="index, follow">
 <meta name="googlebot" content="index, follow">
 <meta name="theme-color" content="#0c0a12">
@@ -22,18 +22,18 @@
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Classic MMORPG Adventure">
-<meta property="og:title" content="Classic MMORPG Adventure — Devlog">
-<meta property="og:description" content="Devlog for a 2D side-scrolling RPG — current build notes, roadmap, and what the game is about.">
+<meta property="og:site_name" content="Neverwick">
+<meta property="og:title" content="Neverwick · Devlog">
+<meta property="og:description" content="Devlog for a 2D side-scrolling RPG: build notes, the roadmap, and what the game is about.">
 <meta property="og:url" content="https://classicmmorpgadventure.github.io/">
 <meta property="og:image" content="https://classicmmorpgadventure.github.io/images/hero-bg.jpg">
-<meta property="og:image:alt" content="Treehouse village mood art for Classic MMORPG Adventure">
+<meta property="og:image:alt" content="Treehouse village mood art for Neverwick">
 <meta property="og:locale" content="en_US">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Classic MMORPG Adventure — Devlog">
-<meta name="twitter:description" content="Devlog for Classic MMORPG Adventure. Build notes and roadmap.">
+<meta name="twitter:title" content="Neverwick · Devlog">
+<meta name="twitter:description" content="Devlog for Neverwick. Build notes and roadmap.">
 <meta name="twitter:image" content="https://classicmmorpgadventure.github.io/images/hero-bg.jpg">
 
 <!-- Structured data for search engines -->
@@ -43,19 +43,19 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "name": "Classic MMORPG Adventure",
-      "alternateName": ["Classic MMORPG Adventure Devlog", "CMA Devlog"],
+      "name": "Neverwick",
+      "alternateName": ["Neverwick Devlog", "Classic MMORPG Adventure"],
       "url": "https://classicmmorpgadventure.github.io/",
-      "description": "Official development log and roadmap for Classic MMORPG Adventure, a cozy 2D side-scrolling game built with Godot.",
+      "description": "Official development log and roadmap for Neverwick, a cozy 2D side-scrolling game built with Godot.",
       "inLanguage": "en"
     },
     {
       "@type": "VideoGame",
-      "name": "Classic MMORPG Adventure",
+      "name": "Neverwick",
       "description": "A cozy 2D side-scrolling adventure with class mentors, exploration, combat, and offline progress. Inspired by the feel of classic MMORPG platformers.",
       "genre": ["RolePlaying", "Adventure", "SideScroller"],
       "gamePlatform": "PC",
-      "author": { "@type": "Organization", "name": "Classic MMORPG Adventure" },
+      "author": { "@type": "Organization", "name": "Neverwick" },
       "image": "https://classicmmorpgadventure.github.io/images/og-icon.png",
       "url": "https://classicmmorpgadventure.github.io/"
     },
@@ -66,8 +66,8 @@
           "acceptedAnswer": { "@type": "Answer", "text": "No. Those are influences. Different game, different world, different art." } },
         { "@type": "Question", "name": "Can I download and play?",
           "acceptedAnswer": { "@type": "Answer", "text": "Not publicly yet. Builds are still changing too often. When there’s something worth handing out, it’ll show up here." } },
-        { "@type": "Question", "name": "Why “MMORPG” in the name?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It’s about the kind of game it is — classes, town, grinding, goals. It does not mean full MMO servers are coming next week." } },
+        { "@type": "Question", "name": "Why the name Neverwick?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It used to be called Classic MMORPG Adventure. Neverwick comes from the world of the game itself, and you’ll find out what it means as you play." } },
         { "@type": "Question", "name": "Do pets make you stronger?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Pets have no stats: they follow you, look cute and pick up your drops. Looks never change power in this game." } },
         { "@type": "Question", "name": "Who’s making this?",
@@ -154,7 +154,7 @@ html{scrollbar-color:var(--gold-dim) var(--bg)}
 /* enlarged: a black room, nothing else moving (the page's critters and skits are hidden) */
 body.demo-big{overflow:hidden;background:#000}
 body.demo-big #critters,body.demo-big .critter,body.demo-big .critter-fx,body.demo-big .critter-queen-wrap,
-body.demo-on #critters,body.demo-on .critter,body.demo-on .critter-fx,body.demo-on .critter-queen-wrap{display:none!important}
+body.demo-on #critters,body.demo-on .critter,body.demo-on .critter-fx,body.demo-on .critter-queen-wrap,body.demo-on #skits,body.demo-big #skits{display:none!important}
 
 /* Fancy fixed backdrop — art sits like a painting behind glass, not stretched wallpaper */
 .site-bg{
@@ -571,6 +571,10 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 .critter.show{opacity:1}
 /* 2x art shown smaller (the new monster strips, the heroes, skill effects): smooth downscale keeps every pixel's detail */
 .critter.smooth,.critter.skit-hero,.critter-fx.skillfx{image-rendering:auto}
+/* the skits, 3x bigger (their own layer, scaled from the bottom-left corner; sharp pixels when enlarged) */
+#skits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+#skits .skit-stage{position:absolute;left:0;top:0;width:100%;height:100%;transform:scale(3);transform-origin:0 100%}
+#skits .critter,#skits .critter-fx{image-rendering:pixelated}
 .critter.ground{transform-origin:center bottom}
 .critter-queen-wrap{
   position:absolute;left:0;top:0;opacity:0;transition:opacity .8s ease;pointer-events:none;
@@ -657,9 +661,9 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 <div class="site-fg">
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a class="logo" href="#top" aria-label="Classic MMORPG Adventure — back to top">
+    <a class="logo" href="#top" aria-label="Neverwick, back to top">
       <img class="pixel" src="images/icon-48.png" width="30" height="30" alt="">
-      <b>Classic MMORPG Adventure</b>
+      <b>Neverwick</b>
       <span>· Devlog</span>
     </a>
     <div class="nav-links">
@@ -679,11 +683,10 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     <div>
       <div class="badge rise" style="--d:0"><i></i>Godot 4.7 · build v0.276</div>
       <h1>
-        <span class="line plain rise" style="--d:1">Classic MMORPG</span>
-        <span class="line gilt rise" style="--d:2">Adventure</span>
+        <span class="line gilt rise" style="--d:1">Neverwick</span>
       </h1>
       <p class="tagline rise" style="--d:3">
-        Devlog for a 2D side-scrolling RPG I’m building — a town hub, big regions with bosses, parties, classes and quests.
+        Devlog for a 2D side-scrolling RPG I’m building: a town hub, big regions with bosses, parties, classes and quests.
         This is where you can see what the game is and what changed in the latest builds.
       </p>
       <div class="hero-actions rise" style="--d:4">
@@ -734,7 +737,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       <p>
         You make a character, hang around Treehouse Village, head out into the field, fight, gather stuff,
         and come back to town. There’s a party system, and class mentors once you hit level 10.
-        It’s meant to feel like those older side-scrolling online RPGs a lot of us grew up on — not a remake of any of them.
+        It’s meant to feel like those older side-scrolling online RPGs a lot of us grew up on, but it isn’t a remake of any of them.
       </p>
     </div>
     <div class="grid">
@@ -1101,8 +1104,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         <p>Not publicly yet. Builds are still changing too often. When there’s something worth handing out, it’ll show up here.</p>
       </details>
       <details class="glow reveal" style="--i:2">
-        <summary>Why “MMORPG” in the name?</summary>
-        <p>It’s about the kind of game it is — classes, town, grinding, goals. It does not mean full MMO servers are coming next week.</p>
+        <summary>Why the name Neverwick?</summary>
+        <p>It used to be called Classic MMORPG Adventure. Neverwick comes from the world of the game itself, and you’ll find out what it means as you play.</p>
       </details>
       <details class="glow reveal" style="--i:3">
         <summary>Do pets make you stronger?</summary>
@@ -1120,7 +1123,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 <footer>
   <div class="wrap">
     <div class="ornament"><img class="pixel" src="images/icon-48.png" width="34" height="34" alt=""></div>
-    <div>Classic MMORPG Adventure · devlog · v0.276 · Godot 4.7<br>Independent project.</div>
+    <div>Neverwick · devlog · v0.276 · Godot 4.7<br>Independent project.</div>
     <a class="to-top" href="#top">↑ Back to top</a>
   </div>
 </footer>
@@ -1870,6 +1873,15 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     }
 
 
+    // ---- hero skits: drawn 3x bigger (user, 2026-12-17: "too small and kind of hard to tell whats going on, it should be
+    // at least x3"). They live in their own layer scaled up from the bottom-left corner, on a virtual page SK times
+    // narrower, so their speeds, distances and timing all grow with them.
+    var SK = 3;
+    var skitClip = document.createElement('div'); skitClip.id = 'skits'; skitClip.setAttribute('aria-hidden', 'true');
+    var skitRoot = document.createElement('div'); skitRoot.className = 'skit-stage';
+    skitClip.appendChild(skitRoot); document.body.appendChild(skitClip);
+    function adopt(a){ skitRoot.appendChild(a.el); return a; }
+    function sfx(cls, x, y, o){ fx(cls, x, y, o); var last = root.lastElementChild; if (last) skitRoot.appendChild(last); }
     // ---- hero skits (plan 19 DV1): Adept heroes from the game's own paper doll, their real skill effects ----
     // The doll is drawn at SC of its canvas; walk speed follows the stride (doll_config walk: 16 fps at 98 world px/s),
     // attacks play once at 24 fps and land on the contact frame, jumps pick their frame from the rise and fall.
@@ -1879,7 +1891,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     function hero(id){
       var d = HERO.heroes[id], el = document.createElement('div'), SC = d.sc;   // the game's doll scale x K
       el.className = 'critter ground skit-hero';
-      root.appendChild(el);
+      skitRoot.appendChild(el);
       requestAnimationFrame(function(){ el.classList.add('show'); });
       var h = {id:id, d:d, el:el, x:0, lift:0, face:1, anim:'', a:null, frame:-1, acc:0, fps:5, mode:'loop', done:false,
                dead:false, sx:1, sy:1, rot:0, onFrame:null};
@@ -1940,7 +1952,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       el.style.backgroundImage = 'url("' + HBASE + 'fx/' + p.src + '")';
       el.style.backgroundSize = (p.w * p.n * s) + 'px ' + (p.h * s) + 'px';
       if (p.add) el.style.mixBlendMode = 'screen';
-      root.appendChild(el);
+      skitRoot.appendChild(el);
       var o = {el:el, p:p, x:x + (opts.noOffset ? 0 : face * p.off[0] * K), y:y + (opts.noOffset ? 0 : p.off[1] * K), face:face, t:0,
                vx:opts.vx || 0, tx:opts.tx, onArrive:opts.onArrive, dead:false};
       o.update = function(dt){
@@ -1951,7 +1963,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         if (o.vx) {
           o.x += o.vx * dt / 1000;
           if (o.tx !== undefined && (o.vx > 0 ? o.x >= o.tx : o.x <= o.tx)) { el.remove(); o.dead = true; if (o.onArrive) o.onArrive(); return false; }
-          if (o.x < -200 || o.x > W + 200) { el.remove(); o.dead = true; return false; }
+          if (o.x < -200 || o.x > (W / SK) + 200) { el.remove(); o.dead = true; return false; }
         }
         el.style.transform = 'translate3d(' + Math.round(o.x - p.w * s / 2) + 'px,' + Math.round(o.y - p.h * s / 2) + 'px,0) scale(' + o.face + ',1)';
         return true;
@@ -1991,12 +2003,12 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       setTimeout(function(){ m.el.style.filter = ''; }, 110);
       m.sx = 1.25; m.sy = .78; m.kick = dir * 22;
     }
-    function shout(x, y, text){ fx('bang', x - 4, y, {vy:-16, ms:850, s0:.6, s1:1.2, text:text || '!'}); }
-    function sweat(x, y){ fx('spore', x, y, {vx:rnd(-14, 14), vy:-26, ms:700, s0:.9, s1:.5}); }
+    function shout(x, y, text){ sfx('bang', x - 4, y, {vy:-16, ms:850, s0:.6, s1:1.2, text:text || '!'}); }
+    function sweat(x, y){ sfx('spore', x, y, {vx:rnd(-14, 14), vy:-26, ms:700, s0:.9, s1:.5}); }
 
     // A ground monster the skit drives itself (no own act).
     function puppet(kind, x, face){
-      var m = sprite(kind, true);
+      var m = adopt(sprite(kind, true));
       m.x = x; m.face = face; m.kick = 0; m.update = function(){ return !m.dead; };
       return m;
     }
@@ -2014,8 +2026,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     // Skit 1: a hero chases a slime, swings, the slime squeaks away; the third time it escapes and the hero shrugs.
     function skitChase(){
       var d = side(), h = hero(anyHero()), kinds = ['slimelet', 'cave_slime', 'bubble_slime', 'bog_slime'];
-      var m = puppet(kinds[(Math.random() * kinds.length) | 0], d > 0 ? -60 : W + 10, d);
-      h.face = d; h.x = d > 0 ? -140 : W + 140;
+      var m = puppet(kinds[(Math.random() * kinds.length) | 0], d > 0 ? -60 : (W / SK) + 10, d);
+      h.face = d; h.x = d > 0 ? -140 : (W / SK) + 140;
       var phase = 'chase', st = 0, tries = 0, speed = 95;
       h.play('walk_side', h.walkFps(speed));
       var ctl = {update:function(dt){
@@ -2024,7 +2036,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         if (phase === 'chase') {
           h.x += d * speed * dt / 1000;
           puppetTick(m, dt, d * 60, 10);
-          if (gap < 70 && h.x > 80 && h.x < W - 80 && m.x > 40 && m.x < W - 100) { phase = 'swing'; st = 0; tries++;
+          if (gap < 70 && h.x > 80 && h.x < (W / SK) - 80 && m.x > 40 && m.x < (W / SK) - 100) { phase = 'swing'; st = 0; tries++;
             attack(h, m, function(t){ flinch(t, d); shout(t.x + t.m.w / 2, t.y - 20); });
           }
         } else if (phase === 'swing') {
@@ -2041,7 +2053,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
           puppetTick(m, dt, d * 180, 16);
         }
         h.put();
-        if ((d > 0 ? h.x > W + 160 : h.x < -160) && (d > 0 ? m.x > W + 60 : m.x < -m.m.w - 60)) { h.remove(); remove(m); this.dead = true; return false; }
+        if ((d > 0 ? h.x > (W / SK) + 160 : h.x < -160) && (d > 0 ? m.x > (W / SK) + 60 : m.x < -m.m.w - 60)) { h.remove(); remove(m); this.dead = true; return false; }
         return true;
       }, dead:false};
       actors.push(ctl);
@@ -2053,8 +2065,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     function skitParty(){
       var d = side(), ids = [anyHero('warrior'), anyHero('archer'), anyHero('magic'), anyHero('thief')];
       if (Math.random() < .35) ids.pop();
-      var heroes = ids.map(function(id, i){ var h = hero(id); h.face = d; h.x = (d > 0 ? -120 : W + 120) - d * i * 70; h.play('walk_side', h.walkFps(90)); return h; });
-      var slimes = ['slimelet', 'slimelet', 'moss_slime'].map(function(k, i){ return puppet(k, (d > 0 ? 80 : W - 140) + d * i * 55, d); });
+      var heroes = ids.map(function(id, i){ var h = hero(id); h.face = d; h.x = (d > 0 ? -120 : (W / SK) + 120) - d * i * 70; h.play('walk_side', h.walkFps(90)); return h; });
+      var slimes = ['slimelet', 'slimelet', 'moss_slime'].map(function(k, i){ return puppet(k, (d > 0 ? 80 : (W / SK) - 140) + d * i * 55, d); });
       var cap = null, phase = 'chase', st = 0, shots = 0;
       var ctl = {update:function(dt){
         st += dt;
@@ -2068,9 +2080,9 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
             st = 1000;
           }
           var lead = slimes[slimes.length - 1];
-          if (shots >= heroes.length && (d > 0 ? lead.x > W * .62 : lead.x < W * .38)) {
+          if (shots >= heroes.length && (d > 0 ? lead.x > (W / SK) * .62 : lead.x < (W / SK) * .38)) {
             phase = 'captain'; st = 0;
-            cap = puppet('captain_saltbeard', d > 0 ? W + 20 : -META.captain_saltbeard.w - 20, -d);
+            cap = puppet('captain_saltbeard', d > 0 ? (W / SK) + 20 : -META.captain_saltbeard.w - 20, -d);
           }
         } else if (phase === 'captain') {
           puppetTick(cap, dt, -d * 55, 0);
@@ -2097,8 +2109,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
           });
         }
         heroes.forEach(function(h){ h.put(); });
-        var gone = phase === 'flee' && heroes.every(function(h){ return d > 0 ? h.x < -160 : h.x > W + 160; }) &&
-          (d > 0 ? cap.x < -cap.m.w - 40 : cap.x > W + 40);
+        var gone = phase === 'flee' && heroes.every(function(h){ return d > 0 ? h.x < -160 : h.x > (W / SK) + 160; }) &&
+          (d > 0 ? cap.x < -cap.m.w - 40 : cap.x > (W / SK) + 40);
         if (gone) { heroes.forEach(function(h){ h.remove(); }); slimes.forEach(remove); remove(cap); this.dead = true; return false; }
         return true;
       }, dead:false};
@@ -2109,10 +2121,10 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     // Skit 3: a hero shows off a skill at a passing Bumblekin, which tumbles away dizzy. The hero takes a bow (front).
     function skitShowOff(){
       var d = side(), h = hero(anyHero(Math.random() < .5 ? 'archer' : 'magic'));
-      h.face = d; h.x = d > 0 ? -120 : W + 120; h.play('walk_side', h.walkFps(80));
-      var b = sprite('bumblekin', false); b.face = -d; b.x = d > 0 ? W + 10 : -b.m.w - 10; b.y = H - 14 - 70;
+      h.face = d; h.x = d > 0 ? -120 : (W / SK) + 120; h.play('walk_side', h.walkFps(80));
+      var b = adopt(sprite('bumblekin', false)); b.face = -d; b.x = d > 0 ? (W / SK) + 10 : -b.m.w - 10; b.y = H - 14 - 70;
       b.update = function(){ return !b.dead; }; b.kick = 0;
-      var phase = 'walk', st = 0, stopX = W * rnd(.3, .45) * (d > 0 ? 1 : -1) + (d > 0 ? 0 : W), spin = 0;
+      var phase = 'walk', st = 0, stopX = (W / SK) * rnd(.3, .45) * (d > 0 ? 1 : -1) + (d > 0 ? 0 : (W / SK)), spin = 0;
       var ctl = {update:function(dt){
         st += dt; h.tick(dt); loop4(b, dt);
         if (phase === 'walk') {
@@ -2120,7 +2132,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
           if (d > 0 ? h.x > stopX : h.x < stopX) { phase = 'aim'; st = 0; h.play('idle_side', 5); }
         } else if (phase === 'aim') {
           b.x -= d * 60 * dt / 1000; b.y = H - 14 - 70 + Math.sin(st / 300) * 6;
-          if (Math.abs(b.x + b.m.w / 2 - h.x) < W * .4) { phase = 'shoot'; st = 0;
+          if (Math.abs(b.x + b.m.w / 2 - h.x) < (W / SK) * .4) { phase = 'shoot'; st = 0;
             attack(h, b, function(t){ flinch(t, d); spin = 1; shout(t.x + t.m.w / 2, t.y - 16, '?'); }); }
         } else if (phase === 'shoot') {
           if (spin) { b.rot = (b.rot || 0) + 900 * dt / 1000; b.x += d * 90 * dt / 1000; b.y -= 20 * dt / 1000; }
@@ -2133,7 +2145,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         }
         b.sx += (1 - b.sx) * Math.min(1, dt / 120); b.sy += (1 - b.sy) * Math.min(1, dt / 120);
         put(b); h.put();
-        if (phase === 'bow' && (d > 0 ? h.x > W + 160 : h.x < -160)) { h.remove(); remove(b); this.dead = true; return false; }
+        if (phase === 'bow' && (d > 0 ? h.x > (W / SK) + 160 : h.x < -160)) { h.remove(); remove(b); this.dead = true; return false; }
         return true;
       }, dead:false};
       actors.push(ctl);
@@ -2142,8 +2154,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 
     // Skit 4: a thief tiptoes behind a Rotten Cap, which sneezes out spores; the thief leaps back and runs.
     function skitSneeze(){
-      var d = side(), h = hero(anyHero('thief')), r = puppet('rotten_cap', d > 0 ? W * rnd(.22, .3) : W * rnd(.66, .74), d);
-      h.face = d; h.x = d > 0 ? -60 : W + 60; h.play('walk_side', 9);
+      var d = side(), h = hero(anyHero('thief')), r = puppet('rotten_cap', d > 0 ? (W / SK) * rnd(.22, .3) : (W / SK) * rnd(.66, .74), d);
+      h.face = d; h.x = d > 0 ? -60 : (W / SK) + 60; h.play('walk_side', 9);
       var phase = 'sneak', st = 0, jt = 0;
       var ctl = {update:function(dt){
         st += dt; h.tick(dt);
@@ -2155,7 +2167,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
           puppetTick(r, dt, 0, 0);
           r.rot = Math.sin(st / 35) * 6 * Math.max(0, 1 - st / 700);
           if (st > 300 && !ctl.puffed) { ctl.puffed = true;
-            for (var i = 0; i < 9; i++) fx('spore', r.x + r.m.w * rnd(.1, .6), r.y + 8, {vx:-d * rnd(10, 60), vy:rnd(-40, -16), ms:rnd(900, 1500), s0:.8, s1:1.5});
+            for (var i = 0; i < 9; i++) sfx('spore', r.x + r.m.w * rnd(.1, .6), r.y + 8, {vx:-d * rnd(10, 60), vy:rnd(-40, -16), ms:rnd(900, 1500), s0:.8, s1:1.5});
             shout(h.x, h.top()); }
           if (st > 750) { phase = 'leap'; st = 0; h.face = -d; h.play('jump_side', 1, 'hold'); r.rot = 0; }
         } else if (phase === 'leap') {
@@ -2170,7 +2182,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
           if (Math.random() < .04) sweat(h.x, h.top() + 8);
         }
         h.put();
-        if (phase === 'run' && (d > 0 ? h.x < -160 : h.x > W + 160)) { h.remove(); fadeOut(r); this.dead = true; return false; }
+        if (phase === 'run' && (d > 0 ? h.x < -160 : h.x > (W / SK) + 160)) { h.remove(); fadeOut(r); this.dead = true; return false; }
         return true;
       }, dead:false};
       actors.push(ctl);
@@ -2179,8 +2191,8 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
 
     // Skit 5: a warrior runs for it with an Angry Bumblekin darting right behind, hops a little in panic.
     function skitBeeChase(){
-      var d = side(), h = hero(anyHero('warrior')), b = sprite('angry_bumblekin', false);
-      h.face = d; h.x = d > 0 ? -120 : W + 120; h.play('walk_side', h.walkFps(160));
+      var d = side(), h = hero(anyHero('warrior')), b = adopt(sprite('angry_bumblekin', false));
+      h.face = d; h.x = d > 0 ? -120 : (W / SK) + 120; h.play('walk_side', h.walkFps(160));
       b.face = d; b.x = h.x - d * 90; b.update = function(){ return !b.dead; };
       var st = 0, hopT = -1;
       var ctl = {update:function(dt){
@@ -2189,12 +2201,12 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
         var want = h.x - d * (70 + Math.sin(st / 260) * 30);
         b.x += (want - b.x - b.m.w / 2) * Math.min(1, dt / 160);
         b.y = H - 14 - 78 + Math.sin(st / 90) * 4; b.rot = Math.sin(st / 30) * 6;
-        if (hopT < 0 && (d > 0 ? h.x > W * .45 : h.x < W * .55)) { hopT = 0; h.play('jump_side', 1, 'hold'); shout(h.x, h.top()); }
+        if (hopT < 0 && (d > 0 ? h.x > (W / SK) * .45 : h.x < (W / SK) * .55)) { hopT = 0; h.play('jump_side', 1, 'hold'); shout(h.x, h.top()); }
         if (hopT >= 0 && hopT < 600) { hopT += dt; var u = Math.min(1, hopT / 600); h.lift = 40 * 4 * u * (1 - u); h.setFrame(u < .35 ? 3 : (u < .6 ? 4 : 5));
           if (u >= 1) { h.lift = 0; h.play('walk_side', h.walkFps(160)); hopT = 9999; } }
         if (Math.random() < .03) sweat(h.x, h.top() + 8);
         put(b); h.put();
-        if (d > 0 ? b.x > W + 120 : b.x < -180) { h.remove(); remove(b); this.dead = true; return false; }
+        if (d > 0 ? b.x > (W / SK) + 120 : b.x < -180) { h.remove(); remove(b); this.dead = true; return false; }
         return true;
       }, dead:false};
       actors.push(ctl);
@@ -2277,7 +2289,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
   function start(){
     frame = document.createElement('iframe');
     frame.src = 'demo/index.html';
-    frame.title = 'Classic MMORPG Adventure: gameplay demo';
+    frame.title = 'Neverwick: gameplay demo';
     frame.allow = 'fullscreen; autoplay';
     frame.setAttribute('allowfullscreen', '');
     stage.innerHTML = '';
