@@ -573,7 +573,7 @@ footer .fine{font-family:var(--f-pixel);letter-spacing:.08em;font-size:13px}
 .critter.smooth,.critter.skit-hero,.critter-fx.skillfx{image-rendering:auto}
 /* the skits, 3x bigger (their own layer, scaled from the bottom-left corner; sharp pixels when enlarged) */
 #skits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-#skits .skit-stage{position:absolute;left:0;top:0;width:100%;height:100%;transform:scale(3);transform-origin:0 100%}
+#skits .skit-stage{position:absolute;left:0;top:0;width:100%;height:100%;transform:scale(1.5);transform-origin:0 100%}
 #skits .critter,#skits .critter-fx{image-rendering:pixelated}
 .critter.ground{transform-origin:center bottom}
 .critter-queen-wrap{
@@ -1876,7 +1876,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     // ---- hero skits: drawn 3x bigger (user, 2026-12-17: "too small and kind of hard to tell whats going on, it should be
     // at least x3"). They live in their own layer scaled up from the bottom-left corner, on a virtual page SK times
     // narrower, so their speeds, distances and timing all grow with them.
-    var SK = 3;
+    var SK = 1.5;
     var skitClip = document.createElement('div'); skitClip.id = 'skits'; skitClip.setAttribute('aria-hidden', 'true');
     var skitRoot = document.createElement('div'); skitRoot.className = 'skit-stage';
     skitClip.appendChild(skitRoot); document.body.appendChild(skitClip);
