@@ -2,9 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://neverwick.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/world-map-island.jpg</image:loc>
+      <image:title>Neverwick world map: a painted island with seven regions to explore</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/world-map-leaf-meadow.jpg</image:loc>
+      <image:title>Leaf Meadow region chart in Neverwick with paths, monsters and a Show the way guide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://neverwick.com/images/updates/world-map-honey-woods.jpg</image:loc>
+      <image:title>Honey Woods region chart: windmill, beehives and the great hive tree</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://neverwick.com/images/updates/demo-boss.jpg</image:loc>
       <image:title>Neverwick gameplay: a warrior faces the Crab Sovereign boss in the Sunken Reef</image:title>

@@ -30,8 +30,8 @@
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Neverwick gameplay: a warrior faces the Crab Sovereign boss in the Sunken Reef">
 <meta property="og:locale" content="en_US">
-<meta property="og:updated_time" content="2026-12-17T12:00:00-05:00">
-<meta property="article:modified_time" content="2026-12-17T12:00:00-05:00">
+<meta property="og:updated_time" content="2026-12-18T12:00:00-05:00">
+<meta property="article:modified_time" content="2026-12-18T12:00:00-05:00">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
@@ -88,14 +88,46 @@
         "https://neverwick.com/images/updates/high-shelf.jpg",
         "https://neverwick.com/images/updates/monster-lineup.jpg",
         "https://neverwick.com/images/updates/granny-swing.jpg",
-        "https://neverwick.com/images/updates/demo-phone.jpg"
+        "https://neverwick.com/images/updates/demo-phone.jpg",
+        "https://neverwick.com/images/updates/world-map-island.jpg",
+        "https://neverwick.com/images/updates/world-map-leaf-meadow.jpg"
       ],
       "author": {
         "@type": "Person",
         "name": "Neverwick developer"
       },
       "logo": "https://neverwick.com/images/og-icon.png",
-      "dateModified": "2026-12-17"
+      "dateModified": "2026-12-18"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Neverwick devlog: a painted world map, idle gathering, friends and clans, and the full game on phones",
+      "description": "Neverwick gets a painted world map with region charts, gathering that keeps going while you are logged out, a friends list with clans on the way, dozens of small comfort features with their own switches, and the full game running on phones.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "url": "https://neverwick.com/#updates",
+      "image": [
+        "https://neverwick.com/images/updates/world-map-island.jpg",
+        "https://neverwick.com/images/updates/world-map-leaf-meadow.jpg",
+        "https://neverwick.com/images/updates/world-map-honey-woods.jpg"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Neverwick developer"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Neverwick",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://neverwick.com/images/og-icon.png"
+        }
+      },
+      "about": {
+        "@type": "VideoGame",
+        "name": "Neverwick"
+      },
+      "inLanguage": "en"
     },
     {
       "@type": "BlogPosting",
@@ -888,7 +920,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     <div class="section-head reveal">
       <div class="kicker">Status</div>
       <h2>Where things stand</h2>
-      <p>Build <strong>v0.286</strong>. Every region now has a gathering spot, fights feel a lot better, the first hour is easier, and the demo on this page works on phones. Right now I’m building a trade window and a friends list, one area attack for each class, and the first test version for Android phones.</p>
+      <p>Build <strong>v0.286</strong>. Every region now has a gathering spot, fights feel a lot better, the first hour is easier, and the demo on this page works on phones. Since then: a painted world map, gathering that keeps going while you’re away, a friends list, a big pile of small comforts, and the full game running on phones. Right now I’m building clans.</p>
     </div>
     <div class="status-strip">
       <div class="stat glow reveal" style="--i:0"><b data-count="0.286" data-dec="3">0.286</b><span>Build</span></div>
@@ -925,6 +957,76 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
     
     <div class="timeline">
 
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Map</div>
+        <div>
+          <h3>A real world map</h3>
+          <p>
+            Press M and you get a painted map of the whole island now. Point at a region to see its level range, how many of its maps you’ve found and who the boss is. Places you haven’t been to yet stay hidden under clouds until you find them.
+          </p>
+          <p>
+            Click a region and it opens its own drawn chart with every map, the paths between them and the monsters that live there. You can hit “Show the way” and the game guides you there, or pin a spot so your party can see it. The minimap got bigger too, and you can zoom it with the mouse wheel or by pinching on a phone.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <a href="images/updates/world-map-island.jpg" target="_blank" rel="noopener" style="flex:1 1 200px;min-width:0"><img src="images/updates/world-map-island.jpg" alt="The Neverwick world map: a painted island with Leaf Meadow, Honey Woods, Copper Ridge, Mushroom Hollow, Shadow Marsh, Sandy Cove and Sunken Reef" width="1200" height="660" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/world-map-leaf-meadow.jpg" target="_blank" rel="noopener" style="flex:1 1 200px;min-width:0"><img src="images/updates/world-map-leaf-meadow.jpg" alt="The Leaf Meadow region chart with a card for Capshroom Grove: its monsters, nearest town and a Show the way button" width="1020" height="576" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+            <a href="images/updates/world-map-honey-woods.jpg" target="_blank" rel="noopener" style="flex:1 1 200px;min-width:0"><img src="images/updates/world-map-honey-woods.jpg" alt="The Honey Woods region chart: a windmill, beehives, a big hive tree and a waterfall" width="1016" height="570" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:6px"></a>
+          </div>
+        </div>
+      </article>
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Gathering</div>
+        <div>
+          <h3>Gathering keeps going while you’re away</h3>
+          <p>
+            You can now start chopping, mining or fishing and just let your hero keep at it. If you log out or switch heroes, they keep working for a while at a slower speed, and next time you log in a little “While you were away” card shows what they got. The higher your level, the longer they keep going.
+          </p>
+          <p>
+            If you’re actually there and paying attention, there’s a small bonus too: tap at the right moment and you get a bit extra.
+          </p>
+        </div>
+      </article>
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Friends</div>
+        <div>
+          <h3>Friends list, and clans on the way</h3>
+          <p>
+            There’s a proper friends list now. You can see who’s online and where they are, whisper them or invite them to your party, and appear offline if you just want to play alone for a bit. There’s also a button to report a player if someone’s being a jerk.
+          </p>
+          <p>
+            Clans are next. You’ll be able to start one, give out ranks, and level it up together by playing. Higher clan levels mean more members and small perks the whole clan can turn on, like a bit of extra EXP or faster gathering. The perks are kept small on purpose so nobody feels forced to join one. The first part of this is already working on the server.
+          </p>
+        </div>
+      </article>
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Comfort</div>
+        <div>
+          <h3>A whole pile of small comforts</h3>
+          <p>
+            I went through a long list of little things that make an MMO nicer to play and added a bunch of them. Every one that changes how you play has its own switch in the settings, so you can turn off anything you don’t like.
+          </p>
+          <p>
+            A few of them: your auto potion can drink mana potions too, holding Q shows the names of everything on the ground, a skill you press a split second early still goes off, there’s an auto-walk key, and /unstuck gets you out if you’re ever stuck. Shops have a Restock button that tops up your potions in one click, storage has coloured tags, and you can track a crafting recipe right on your quest list. There’s also a new option for less flashing, with bigger text and tap-to-hold (instead of holding buttons down) coming right after.
+          </p>
+        </div>
+      </article>
+      <article class="entry glow reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="when">Phones</div>
+        <div>
+          <h3>The full game on a phone</h3>
+          <p>
+            The whole game now runs on my phone, not just the demo. Almost every window was redone to fit a phone screen, all the buttons are thumb sized, and lists scroll with your finger. You can put any skill or item on your own buttons, hold a potion button to pick which potion it uses, and tap a rope to walk over and climb it. There’s a battery saver too.
+          </p>
+          <p>
+            I also tidied up every window on PC so there’s less wasted space, closer to how classic MMOs did it. And you can now play everything with just a controller or just a keyboard if you want.
+          </p>
+        </div>
+      </article>
       <article class="entry glow reveal">
         <span class="node" aria-hidden="true"></span>
         <div class="when">Gathering</div>
@@ -1609,7 +1711,7 @@ a[href^="images/updates/"]:hover img{transform:translateY(-2px);filter:brightnes
       angry_bumblekin: {w:57, h:52, n:8, fps:6, sheet:'m_angry_bumblekin.png', sw:57},
       ghost_puff: {w:32, h:34, n:8, fps:5, sheet:'m_ghost_puff.png', sw:32},
       queen_honeywing: {w:128, h:121, n:8, fps:8, sheet:'m_queen_honeywing.png', sw:128},
-      captain_saltbeard: {w:96, h:124, n:18, fps:6, sheet:'m_captain_saltbeard.png', sw:96},
+      captain_saltbeard: {w:144, h:186, n:18, fps:6, sheet:'m_captain_saltbeard.png', sw:96},   // 1.5x (user, 2026-12-18: too small next to the heroes he chases off)
       cat:    {w:76, h:65, n:12, sheet:'pet_cat.png'},
       dog:    {w:76, h:56, n:12, sheet:'pet_dog.png'},
       bunny:  {w:66, h:64, n:12, sheet:'pet_bunny.png'},
