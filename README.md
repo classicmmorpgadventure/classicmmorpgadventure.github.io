@@ -13,7 +13,7 @@ Neverwick is a new cozy 2D MMORPG: a side-scrolling online RPG in pixel art, mad
 Yes. Classic MMORPG Adventure was the first name of Neverwick. The name changed in December 2026, and everything about the game is on neverwick.com now.
 
 ### Is it like the old side-scrolling MMORPGs?
-It's inspired by the classic 2D side-scrolling MMORPGs of the early 2000s, but it isn't a remake. It has its own world, story and art.
+Neverwick is inspired by classic 2D side-scrolling MMORPGs of the early 2000s, such as MapleStory, but it isn't a remake. It's an original game with its own world, story and art. Neverwick isn't made by, connected with or endorsed by Nexon. MapleStory is a trademark of Nexon.
 
 ### What can you do in Neverwick?
 You can play as a Warrior, an Archer, a Thief or a Wizard, do quests and fight huge bosses. You can also collect pets and funny chairs, craft, fish and trade with other players.
