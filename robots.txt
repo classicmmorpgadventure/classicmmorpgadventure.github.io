@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://classicmmorpgadventure.github.io/sitemap.xml

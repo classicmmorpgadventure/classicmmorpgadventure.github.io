@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic MMORPG Adventure is now Neverwick, a cozy 2D MMORPG</title>
+<meta name="description" content="Classic MMORPG Adventure has a new name: Neverwick. It's a cozy 2D side-scrolling MMORPG in pixel art, with four classes, huge bosses and an island to explore with friends.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta name="theme-color" content="#0c0a12">
+<style>
+@font-face { font-family: "Cinzel"; src: url(/cinzel.woff) format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(/alegreya.woff) format("woff"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #0c0a12; color: #f2ece0; font: 1.1875rem/1.55 "Alegreya Sans", sans-serif; }
+.in { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 44px); }
+.top { position: relative; min-height: min(100vh, 860px); min-height: min(100svh, 860px); display: grid; align-items: center; padding-block: 48px 72px; background: linear-gradient(90deg, rgb(12 10 18 / .82), rgb(12 10 18 / .5) 45%, rgb(12 10 18 / 0) 75%), linear-gradient(rgb(12 10 18 / 0) 72%, #0c0a12), url(/view.webp) 60% 45% / cover; image-rendering: pixelated; }
+.top .in { width: 100%; }
+.words { max-width: 560px; }
+.logo { display: block; width: min(396px, 100%); height: auto; margin-bottom: 24px; }
+h1, h2 { font-family: "Cinzel", serif; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.5rem, 4.4vw, 2rem); color: #fbe7a1; margin-bottom: 14px; }
+h2 { font-size: 1.3125rem; color: #e8c45a; margin-bottom: 8px; }
+p { text-wrap: pretty; }
+.words p { font-size: 1.3125rem; line-height: 1.5; text-shadow: 0 1px 3px #0c0a12; margin-bottom: 28px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; font: 700 1.0625rem/1.2 "Cinzel", serif; color: #2a1a08; text-decoration: none; text-align: center; background: linear-gradient(#f4d97d, #dfb044 60%, #c98f2d); box-shadow: inset 0 0 0 2px #8a5a17, inset 0 0 0 4px #fbe7a1; --c: 4px;
+	clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, calc(100% - var(--c)) var(--c), 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, var(--c) calc(100% - var(--c)), 0 calc(100% - var(--c)), 0 var(--c), var(--c) var(--c)); }
+.button:hover { filter: brightness(1.1); }
+.button:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px #38220f, inset 0 0 0 6px #fff6df; }
+.dragon { position: absolute; right: clamp(16px, 5vw, 72px); bottom: 24px; width: 190px; height: auto; }
+.about { padding-block: 56px 72px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; list-style: none; padding: 0; }
+.three img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid #3b3040; margin-bottom: 16px; }
+.three p { color: #c3b7a6; }
+.end { margin-top: 56px; padding-top: 32px; border-top: 1px solid #3b3040; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.end p { flex: 1 1 320px; max-width: 620px; }
+@media (max-width: 820px) {
+	.top { align-items: start; min-height: 0; padding-block: 36px 230px; background: linear-gradient(rgb(12 10 18 / .72), rgb(12 10 18 / .45) 60%, rgb(12 10 18 / 0) 80%, #0c0a12), url(/view.webp) 62% 50% / cover; }
+	.dragon { width: 150px; }
+	.three { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="in"><div class="words">
+<img class="logo" src="/logo.webp" width="396" height="136" alt="Neverwick">
+<h1>Classic MMORPG Adventure is now Neverwick</h1>
+<p>It's the same game with a new name: a cozy 2D side-scrolling MMORPG in pixel art that you play online with other people.</p>
+<a class="button" href="https://neverwick.com/">Go to neverwick.com</a>
+</div></div>
+<img class="dragon" src="/mascot.webp" width="224" height="237" alt="A small green dragon holding up a shell">
+</div>
+<div class="about in">
+<ul class="three">
+<li><img src="/village.webp" alt="A pixel-art village built around a giant tree" loading="lazy"><h2>Explore an island</h2><p>You start in Treehouse Village, a small village built around a giant tree. From there, the road leads through six regions with their own monsters, quests and secrets.</p></li>
+<li><img src="/group.webp" alt="Four heroes of different classes fight slimes in a green meadow" loading="lazy"><h2>Choose your class</h2><p>Become a Warrior, an Archer, a Thief or a Wizard. Learn new skills as you level up, and find better weapons and armor along the way.</p></li>
+<li><img src="/boss.webp" alt="Three heroes fight a huge slime wearing a crown" loading="lazy"><h2>Play with friends</h2><p>Team up against huge bosses, start a clan, and buy and sell with other players on the market.</p></li>
+</ul>
+<div class="end"><p>Neverwick is still being made and isn't out yet. On the new website you can read the news, look through the guide and reserve your character's name.</p><a class="button" href="https://neverwick.com/">See the new website</a></div>
+</div>
+</main>
+</body>
+</html>
